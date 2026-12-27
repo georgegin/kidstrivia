@@ -12,12 +12,13 @@ import org.json.JSONObject;
 
 /**
  * Ține site-ul în telefon. Aplicația vine cu o copie; la fiecare pornire caută pe site o versiune nouă,
- * descarcă doar fișierele schimbate și le folosește de la următoarea pornire. Așa, jocul se schimbă fără alt APK.
+ * descarcă doar fișierele schimbate și anunță jocul, care trece pe versiunea nouă când se află în meniu. Așa, jocul se schimbă fără alt APK.
  */
 class Fisiere {
   private final Context c;
   private final File dir;
-  private JSONObject inclus = new JSONObject(), activ;
+  private JSONObject inclus = new JSONObject(), nouGata;
+  private volatile JSONObject activ;
 
   Fisiere(Context c) {
     this.c = c;
@@ -54,7 +55,9 @@ class Fisiere {
     switch (e) { case "html": return "text/html"; case "js": return "text/javascript"; case "css": return "text/css"; case "mp3": return "audio/mpeg"; case "png": return "image/png"; case "woff2": return "font/woff2"; default: return "application/json"; }
   }
 
-  void actualizeaza() {
+  /** Trece pe versiunea descărcată. */
+  synchronized void aplica() { if (nouGata != null) { activ = nouGata; nouGata = null; } }
+  void actualizeaza(Runnable gata) {
     Thread t = new Thread(() -> {
       try {
         JSONObject nou = new JSONObject(new String(ia("versiune.json?t=" + System.currentTimeMillis()), StandardCharsets.UTF_8));
@@ -78,11 +81,13 @@ class Fisiere {
         File tmp = new File(dir, "activ.tmp");
         try (FileOutputStream o = new FileOutputStream(tmp)) { o.write(nou.toString().getBytes(StandardCharsets.UTF_8)); }
         tmp.renameTo(new File(dir, "activ.json"));
+        synchronized (this) { nouGata = nou; }
         // Fișierele versiunii care rulează acum rămân până la următoarea schimbare
         JSONObject fa = activ.optJSONObject("fisiere");
         if (fa != null) for (Iterator<String> i = fa.keys(); i.hasNext(); ) tin.add(fa.optString(i.next()));
         File[] L = dir.listFiles();
         if (L != null) for (File x : L) if (x.getName().length() == 20 && !tin.contains(x.getName())) x.delete();
+        gata.run();
       } catch (Exception e) { /* fără internet: rămâne versiunea din telefon */ }
     });
     t.setPriority(Thread.MIN_PRIORITY);

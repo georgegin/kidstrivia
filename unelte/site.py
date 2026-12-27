@@ -11,6 +11,10 @@ h,n=re.subn(r'<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>','
 h=h.replace('width=device-width,initial-scale=1','width=device-width,initial-scale=1,viewport-fit=cover')
 i=h.index('<script src="intrebari.js">');h=h[:i]+'<script src="config.js"></script>'+h[i:]
 open(s+'/index.html','w',encoding='utf8').write(h)
+import datetime,zoneinfo
+c=open(s+'/config.js',encoding='utf8').read();c=re.sub(r"\n// Versiunea.*",'',c,flags=re.S).rstrip()
+luni='ian feb mar apr mai iun iul aug sep oct nov dec'.split();t=datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Bucharest'))
+open(s+'/config.js','w',encoding='utf8').write(c+f"\n// Versiunea arătată jos, în meniu\nKIDSTRIVIA.v='{t.day} {luni[t.month-1]}, {t:%H:%M}';\n")
 F={}
 for d,_,fs in os.walk(s):
     for f in fs:

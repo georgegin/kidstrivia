@@ -20,7 +20,12 @@ public class Lan {
   private final Spre spre;
   private Sesiune ses;
 
-  Lan(Context c, Spre s) { ctx = c.getApplicationContext(); spre = s; }
+  private final Runnable versiune;
+
+  Lan(Context c, Spre s, Runnable versiune) { ctx = c.getApplicationContext(); spre = s; this.versiune = versiune; }
+
+  /** Jocul cere să treacă pe versiunea nouă, deja descărcată. */
+  @JavascriptInterface public void aplica() { versiune.run(); }
 
   @JavascriptInterface public synchronized void gazda(String cod) { inchide(); if (cod.matches("\\d{6}")) { ses = new Sesiune(); ses.gazda(cod); } }
   @JavascriptInterface public synchronized void intra(String cod) { inchide(); if (cod.matches("\\d{6}")) { ses = new Sesiune(); ses.intra(cod); } }

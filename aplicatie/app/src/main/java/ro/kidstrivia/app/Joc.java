@@ -37,6 +37,10 @@ public class Joc extends Activity {
     s.setAllowFileAccess(false);
     s.setAllowContentAccess(false);
     s.setTextZoom(100);
+    // Fără mărire din greșeală, cu două degete sau cu două atingeri
+    s.setSupportZoom(false);
+    s.setBuiltInZoomControls(false);
+    s.setDisplayZoomControls(false);
     s.setUserAgentString(s.getUserAgentString() + " KidsTriviaApp");
     web.setWebViewClient(new WebViewClient() {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
@@ -49,12 +53,19 @@ public class Joc extends Activity {
         return true;
       }
     });
-    lan = new Lan(this, (ce, x) -> web.post(() -> web.evaluateJavascript("window.kidsLan&&kidsLan(" + org.json.JSONObject.quote(ce) + "," + org.json.JSONObject.quote(x) + ")", null)));
+    lan = new Lan(this, (ce, x) -> web.post(() -> web.evaluateJavascript("window.kidsLan&&kidsLan(" + org.json.JSONObject.quote(ce) + "," + org.json.JSONObject.quote(x) + ")", null)), () -> web.post(() -> { fisiere.aplica(); web.reload(); }));
     web.addJavascriptInterface(lan, "KidsLAN");
     setContentView(web);
     if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::inapoi);
     web.loadUrl(SITE);
-    fisiere.actualizeaza();
+    cauta();
+  }
+  private long cautat;
+  /** Caută o versiune nouă la pornire și când revii în aplicație, cel mult o dată la zece minute. */
+  private void cauta() {
+    if (cautat != 0 && System.currentTimeMillis() - cautat < 600000) return;
+    cautat = System.currentTimeMillis();
+    fisiere.actualizeaza(() -> web.post(() -> web.evaluateJavascript("window.versiuneNoua&&versiuneNoua()", null)));
   }
 
   /** Butonul „înapoi” al telefonului merge un ecran în urmă; doar din meniu iese din aplicație. */
@@ -70,6 +81,6 @@ public class Joc extends Activity {
     } else getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
   }
   @Override protected void onPause() { super.onPause(); web.onPause(); }
-  @Override protected void onResume() { super.onResume(); web.onResume(); }
+  @Override protected void onResume() { super.onResume(); web.onResume(); cauta(); }
   @Override protected void onDestroy() { lan.inchide(); web.destroy(); super.onDestroy(); }
 }
