@@ -1,7 +1,7 @@
 {
 "fisiere": {
 "canal.js": "bb072687e2914f3ac2f8",
-"config.js": "7589188f9a10c1f9b763",
+"config.js": "aade7187508788034aca",
 "harti.js": "f97e2bacf1df7e4c589a",
 "icoane/192.png": "1292f90409beb13efb30",
 "icoane/512.png": "fddc90bbe993e59d63ea",
@@ -176,5 +176,5 @@
 "voce-parinti-9.mp3": "f35db775a62614313498",
 "voce.js": "7ae583fcb295bd05beb3"
 },
-"v": "aa7f14f28c4d"
+"v": "8c9519293de5"
 }
