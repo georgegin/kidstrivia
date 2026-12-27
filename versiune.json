@@ -1,13 +1,13 @@
 {
 "fisiere": {
 "canal.js": "bb072687e2914f3ac2f8",
-"config.js": "6463fd6f1a577f3f6670",
+"config.js": "e36eacda9fe3796b3c3b",
 "dragon.js": "769580a3129d98f15d53",
 "harti.js": "f97e2bacf1df7e4c589a",
 "icoane/192.png": "1292f90409beb13efb30",
 "icoane/512.png": "fddc90bbe993e59d63ea",
 "icoane/512m.png": "208174f383a2a7f1b15e",
-"index.html": "d39c965893eee64e24c9",
+"index.html": "2541b36ae05b38ccbb41",
 "intrebari.js": "79112518bb4d5c5d7a50",
 "joc.js": "15ed6382427de1d61426",
 "jocuri-date.js": "a2dc3261e14699f7c8b8",
@@ -196,5 +196,5 @@
 "voce-parinti-9.mp3": "f35db775a62614313498",
 "voce.js": "93ffa20bd057353c9e43"
 },
-"v": "45c07c17a52e"
+"v": "9c9fcf4f6656"
 }
