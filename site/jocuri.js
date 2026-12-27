@@ -3,8 +3,8 @@ const jocuri=K=>{
 const {$,mix,rand,esc,parti,gol,spune,taci,sunet,nota,stropi,anim,arata,acasa,activ,tine,pref,unde,fata,tot,stea,VERDE,LAUDE,BLAND,BEC,coada,G,pachet,adu,iaF,actx}=K,J=JOCURI;
 const M=$('mic');let viu=0,liber=false,raftar;
 const date=()=>activ().joc??={mem:0,st:{},alb:[],zi:'',sir:0,sta:{}};
-const NUME={memorie:['Memorie','#26a052','#17783a'],sunete:['Ghicește sunetul','#e5641a','#bb4a0a'],simte:['Ce simte?','#d9437f','#a82c5e'],litere:['Primele litere','#2272cf','#164f94'],provocare:['Provocarea zilei','#9450e6','#6f2fc0'],detectiv:['Detectivul','#39628a','#264562'],lume:['În jurul lumii','#0f8f96','#0a6b70']};
-const cap=(k,x='')=>`<div class="mcap"><button class="inap" id="mina" aria-label="Înapoi">‹</button><h1>${NUME[k][0]}</h1>${x}</div>`;
+const NUME={memorie:['Memorie','#26a052','#17783a'],sunete:['Ghicește sunetul','#e5641a','#bb4a0a'],simte:['Ce simte?','#d9437f','#a82c5e'],litere:['Primele litere','#2272cf','#164f94'],provocare:['Provocarea zilei','#9450e6','#6f2fc0'],detectiv:['Detectivul','#39628a','#264562'],lume:['În jurul lumii','#0f8f96','#0a6b70'],magazin:['Magazinul','#c2491d','#94340f'],silabe:['Trenul silabelor','#2272cf','#164f94'],diferente:['Găsește diferențele','#1f8a5b','#14663f']};
+const cap=(k,x='')=>`<div class="mcap"><button class="inap" id="mina" aria-label="Înapoi">${ICN.inapoi}</button><h1>${NUME[k][0]}</h1>${x}</div>`;
 const ecran=(k,h,inapoi)=>{viu++;taci();clearTimeout(raftar);arata('mic');M.style.setProperty('--c',NUME[k][1]);M.style.setProperty('--d',NUME[k][2]);M.innerHTML=h;$('mina').onclick=inapoi;scrollTo(0,0)};
 // Citește pe rând textele [text, element]; cu vocea oprită sau neînregistrată, așteaptă cât să fie citite. Abia apoi se cheamă gata().
 const zice=(L,gata)=>{const eu=viu,f=()=>{if(eu===viu)gata?.()};if(pref.voce&&L.every(x=>unde(x[0],'j')))spune(L,'j',f);else{taci();clearTimeout(raftar);raftar=setTimeout(f,Math.min(7000,600+L.map(x=>x[0]).join(' ').length*55))}};
@@ -86,5 +86,6 @@ const detectiv=()=>sir('detectiv',alege('detectiv',J.detectiv,4).map(([op,a,b,c,
 function lume(){const D=date();ecran('lume',`${cap('lume')}<main class="mcard"><h3 class="mpas">Pașaportul tău: ${Object.keys(D.sta).length} din ${J.lume.length} ștampile</h3><div class="tari">${J.lume.map(([s,n,e],i)=>`<button data-t="${i}" class="${D.sta[i]?'are':''}"><i>${e}</i><b>${n}</b><span>${s}</span>${D.sta[i]?`<em>${[1,2,3].map(x=>stea(x<=D.sta[i])).join('')}</em>`:''}</button>`).join('')}</div></main>`,acasa);
   M.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const i=+b.dataset.t,[s,n,e,...Q]=J.lume[i],joc=()=>sir('lume',Q.map(([q,op,fapt])=>({img:`<span>${e}</span><small>${s} ${n}</small>`,q,op,fapt})),(b,m)=>{const D=date();D.sta[i]=Math.max(D.sta[i]||0,steleD(b,m));tine();final('lume',{t:`Ștampila: ${n}`,s:steleD(b,m),img:`<span class="stamp">${e}<small>${n}</small></span>`,txt:'Ai primit o ștampilă în pașaport!'},joc,lume);zice([['Ai primit o ștampilă în pașaport!']])},lume);joc()})}
 
-const F={memorie,sunete,simte,litere,provocare,detectiv,lume};
+const F2=jocuri2({...K,M,cap,ecran,zice,date,final,sir,steleD,incheie,difuz,NUME,viuF:()=>viu});
+const F={...F2,memorie,sunete,simte,litere,provocare,detectiv,lume};
 return{porneste:k=>{iaF('comun-0').catch(()=>{});if(k==='memorie')memorie();else F[k]()},inapoi:()=>$('mina').click(),NUME,date}};
