@@ -4,4 +4,4 @@ window.KIDSTRIVIA={url:'https://pheqvoesowxjwfjyoqqt.supabase.co',cheie:'sb_publ
 if(/KidsTriviaApp/.test(navigator.userAgent)){document.querySelector('meta[name=viewport]').content+=',maximum-scale=1,user-scalable=no';document.head.insertAdjacentHTML('beforeend','<style>html{touch-action:pan-x pan-y}</style>');addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})}
 if('serviceWorker' in navigator&&!/KidsTriviaApp/.test(navigator.userAgent)&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 // Versiunea arătată jos, în meniu
-KIDSTRIVIA.v='27 dec, 21:56';
+KIDSTRIVIA.v='27 dec, 22:38';
