@@ -2,7 +2,7 @@ name: Aplicația Android
 on:
   push:
     branches: [main]
-    paths: ['aplicatie/**', '.github/workflows/apk.yml']
+    paths: ['aplicatie/**', '.github/workflows/apk.yml', 'unelte/proba.sh']
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,3 +29,22 @@ jobs:
           # Fără cheia de semnare în secrete, APK-ul de probă merge separat și se semnează de mână
           if [ -f aplicatie/cheie.jks ]; then E=aplicatie; T="KidsTrivia pentru Android"; else E=proba; T="APK de probă, încă nesemnat cu cheia jocului"; fi
           gh release create $E KidsTrivia.apk --title "$T" --notes "$T" --latest=false || gh release upload $E KidsTrivia.apk --clobber
+  # Pornește aplicația pe un telefon virtual, fără internet, și îi face poze
+  emulator:
+    needs: apk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: KidsTrivia }
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: bash unelte/proba.sh
+      - name: Pune pozele la release-ul de probă
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release upload proba proba*.png proba.txt --clobber
