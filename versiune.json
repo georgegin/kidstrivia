@@ -1,16 +1,16 @@
 {
 "fisiere": {
 "canal.js": "bb072687e2914f3ac2f8",
-"config.js": "1ae2a1f8249494e30234",
+"config.js": "7589188f9a10c1f9b763",
 "harti.js": "f97e2bacf1df7e4c589a",
 "icoane/192.png": "1292f90409beb13efb30",
 "icoane/512.png": "fddc90bbe993e59d63ea",
 "icoane/512m.png": "208174f383a2a7f1b15e",
-"index.html": "a17515a70849f0df3462",
+"index.html": "44ab89f6431161ddc0f9",
 "intrebari.js": "79112518bb4d5c5d7a50",
-"joc.js": "71beb42b9a03247cf6de",
+"joc.js": "a2cae2879bf0e0f50cc8",
 "jocuri-date.js": "a2dc3261e14699f7c8b8",
-"jocuri.js": "5c9988a576c6dad955bc",
+"jocuri.js": "11d288198c69c5c973f7",
 "litere/baloo-2-latin-500-normal.woff2": "23a0ae712b1a036226f6",
 "litere/baloo-2-latin-600-normal.woff2": "5012d32bca63970f862f",
 "litere/baloo-2-latin-700-normal.woff2": "3ae9044d8d24b73bdddc",
@@ -19,7 +19,7 @@
 "litere/baloo-2-latin-ext-700-normal.woff2": "3557da02e5d85b075764",
 "litere/baloo.css": "f2e1c9cfdc15f2bba1cd",
 "manifest.webmanifest": "b0ad4aac58b96a34ee6d",
-"meniu.js": "8c8287eda92675791177",
+"meniu.js": "3717d5123daf1c071731",
 "muzica.mp3": "da9e2c7c2fa4998f177f",
 "personaje.js": "9aeb7d64e69ae45aba91",
 "scene.js": "b0b460791865691b761e",
@@ -176,5 +176,5 @@
 "voce-parinti-9.mp3": "f35db775a62614313498",
 "voce.js": "7ae583fcb295bd05beb3"
 },
-"v": "0032623e727b"
+"v": "aa7f14f28c4d"
 }

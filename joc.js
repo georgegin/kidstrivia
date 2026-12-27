@@ -142,7 +142,7 @@ function gata(ok,el,timp){const r=(el||$('op')).getBoundingClientRect(),k=S.turn
   if(f){setTimeout(()=>{if(S?.a&&S.mod==='fulger'){urm()}},ok?420:950);return}
   if(gataD(k))return void setTimeout(()=>{if(S?.a&&gataD(k))sfarsit()},2200);
   if(k===0&&pref.voce)setTimeout(()=>{if(S?.a&&ref()===fel&&!$('joc').hidden)spune([[ok?laud:rand(BLAND)],...(ok?[]:[['Răspunsul corect este:'],...corecte(q).map(x=>[gol(x)])])],pachet(fel))},600)}
-const gataD=k=>S.mod==='duel'&&(S.imp?sumI()>=S.t||!S.vieti:S.s[k]>=S.t);
+const gataD=k=>(S.mod==='duel'||S.imp)&&(S.imp?sumI()>=S.t||!S.vieti:S.s[k]>=S.t);
 function urm(){const c=S.q[S.turn],x=c.shift();if(!S.a.ok&&S.mod!=='fulger')c.splice(Math.min(c.length,12),0,x);if(S.mod==='duel')S.turn=1-S.turn;
   // coada s-a golit: a răspuns corect la toate întrebările vârstei lui, deci jocul se încheie
   if(!S.q[S.turn].length)return sfarsit(S.mod==='duel'?+(S.s[1]>S.s[0]):undefined);pregat();salv();intreaba();if(S.mod==='duel')misca(S.turn,'hai')}
@@ -161,7 +161,7 @@ function sfarsit(cast){opr();taci();const m=S.mod,e=echipe(),c=e?cast??(S.s[0]>=
   else{const k=m+(S.rol?'p':'c'),R0=prof(S.pid[S.rol]).rec,b=R0[k]||0,p=S.s[S.rol];rec=p>b;if(rec){R0[k]=p;tine()}$('cine').textContent=m==='fulger'?'Timpul a expirat!':'Ai jucat foarte bine!';$('rez').innerHTML=`<b>${p} puncte</b>${S.bune} ${S.bune===1?'răspuns bun':'răspunsuri bune'} din ${S.tot}<br>${rec?'Este un nou record!':`Recordul tău: ${b} puncte`}`;zi=m==='fulger'?'Gata! Timpul a expirat!':'Jocul s-a terminat! Ai jucat foarte bine!'}
   if(m==='fulger')$('lista').innerHTML=S.lista.map(([id,ok])=>{const q=G(id);return q?`<details><summary>${ok?'✓':'✗'} ${esc(q[2])}</summary><p><b>${esc(raspuns(q))}</b></p><p>Știai că? ${esc(q[4])}</p></details>`:''}).join('');
   if(m==='retea')$('lista').innerHTML=[...R.juc].sort((a,b)=>(R.pct[b.id]||0)-(R.pct[a.id]||0)).map(j=>`<div><span>${fata(chip(j))}${esc(j.nume)}</span><b>${R.pct[j.id]||0}</b></div>`).join('');
-  $('iar').textContent=m==='retea'?'Revanșă':'Joacă din nou';scrollTo(0,0);sunet.fin();(e||rec||S.bune>4?[0,500,1000]:[0]).forEach((d,i)=>setTimeout(()=>stropi(innerWidth*(.25+i*.25),innerHeight*.35,34,170),d));
+  $('iar').textContent=m==='retea'?(R.imp?'Încă o dată':'Revanșă'):'Joacă din nou';scrollTo(0,0);sunet.fin();(e||rec||S.bune>4?[0,500,1000]:[0]).forEach((d,i)=>setTimeout(()=>stropi(innerWidth*(.25+i*.25),innerHeight*.35,34,170),d));
   if(pref.voce)setTimeout(()=>{if(!$('final').hidden)spune([[zi]],'comun')},1100);ultimul={imp:S.imp,mod:m,rol:S.rol,cine:S.pid.map(prof),t:S.t};S=null;salv()}
 $('iar').onclick=()=>{const u=ultimul;if(!u)return acasa();if(u.mod==='retea')return revansa();u.imp?pornImp(u.cine):porneste(u.mod,u.rol,u.cine,u.t)};
 $('meniu').onclick=()=>acasa();
@@ -189,7 +189,8 @@ const schimba=i=>{pref[i]=!pref[i];if(i==='voce'&&!pref.voce&&S&&!S.a&&!liber&&!
 ['voce','muz','fx'].forEach(i=>{$(i).onclick=()=>schimba(i)});comut();
 
 // ---- meniul ----
-function acasa(){if(S?.mod==='retea'||R.cod)pleaca();if(S?.mod==='invat'||S?.mod==='fulger')S=null;if(S?.a&&S.mod!=='retea'&&!(S.mod==='solo'&&!S.vieti)&&!(S.mod==='duel'&&(gataD(0)||gataD(1)))&&S.q[S.turn].length>1){const c=S.q[S.turn],x=c.shift();if(!S.a.ok)c.splice(Math.min(c.length,12),0,x);if(S.mod==='duel')S.turn=1-S.turn;pregat();salv()}opr();taci();puneMeniu();arata('start');$('start').innerHTML=meniuHTML(activ());legMeniu();$('continua').hidden=!S;$('continua').style.cssText=VERDE;scrollTo(0,0)}
+let vNoua=false;const inMeniu=()=>!$('start').hidden&&$('val').hidden;window.versiuneNoua=()=>{vNoua=true;if(inMeniu())KidsLAN.aplica()};
+function acasa(){if(vNoua&&!R.cod){salv();return KidsLAN.aplica()}if(S?.mod==='retea'||R.cod)pleaca();if(S?.mod==='invat'||S?.mod==='fulger')S=null;if(S?.a&&S.mod!=='retea'&&!(S.mod==='solo'&&!S.vieti)&&!(S.mod==='duel'&&(gataD(0)||gataD(1)))&&S.q[S.turn].length>1){const c=S.q[S.turn],x=c.shift();if(!S.a.ok)c.splice(Math.min(c.length,12),0,x);if(S.mod==='duel')S.turn=1-S.turn;pregat();salv()}opr();taci();puneMeniu();arata('start');$('start').innerHTML=meniuHTML(activ());legMeniu();$('continua').hidden=!S;$('continua').style.cssText=VERDE;scrollTo(0,0)}
 const iesire=()=>S?.mod==='invat'?drumul(S.cat):S?.mod==='retea'?pop('Ieși din joc?',`<button class="mare" id="da" style="${CUL[0]}">Da, ies din cameră</button><button class="mare" id="ram" style="${VERDE}">Rămân în joc</button>`,()=>{$('da').onclick=()=>acasa();$('ram').onclick=inchide}):acasa();
 $('acasa').hidden=true;$('xjoc').onclick=iesire;
 // Butonul „înapoi” al telefonului: închide ce e deasupra sau merge un ecran în urmă. Întoarce false doar din meniu.
@@ -198,7 +199,7 @@ function legMeniu(){comut();$('start').querySelectorAll('[data-c]').forEach(b=>b
 $('continua').onclick=()=>{scAcum=-1;pune(...(S.mod==='duel'?S.pid.map(prof):[prof(S.pid[S.rol])]));if(S.mod==='solo'&&!S.vieti||S.mod==='duel'&&(gataD(0)||gataD(1)))sfarsit();else intreaba()};
 $('erou').onclick=e=>{const g=e.target.closest('[data-u]');if(!g)return;const a=g.firstElementChild;a.classList.remove('hai');void a.getBoundingClientRect();a.classList.add('hai');setTimeout(()=>a.classList.remove('hai'),1600);[700,900,1150].forEach((f,i)=>nota(f,i*.07,.1,.08));stropi(e.clientX,e.clientY,12,60,0)};
 $('insigna').onclick=()=>profiluri();
-$('start').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const m=b.dataset.mod;m==='versus'?popVersus():m==='impreuna'?popImp():popCine(m)})}
+$('start').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const m=b.dataset.mod;m==='versus'?popVersus():m==='impreuna'?popCum('Împreună',true,popImp):popCine(m)})}
 
 // ---- ferestrele ----
 const inchide=()=>{$('val').hidden=true};
@@ -213,12 +214,11 @@ function popCine(mod){if(!pref.prof.length)return editor(null,null,()=>popCine(m
   pop(`${TITM[mod]}: cine joacă?`,`${lista0(null,pref.act)}${mod==='fulger'?'<p class="ajut">Ceasul stă pe loc cât timp se citesc întrebarea și variantele.</p>':''}`);legLista(go,()=>popCine(mod))}
 const LUNG=()=>`<div id="lung" role="group" aria-label="Câte răspunsuri bune trebuie">${[10,20,30].map(t=>`<button data-t="${t}" aria-pressed="${pref.t===t}">${t}<small>răspunsuri</small></button>`).join('')}</div>`;
 const legLung=f=>{$('lung').onclick=e=>{const b=e.target.closest('button');if(!b)return;pref.t=+b.dataset.t;tine();$('lung').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));f?.()}};
-function popVersus(){pop('Copii contra părinți',`<button class="mare" id="multe" style="${CUL[0]}">Pe mai multe telefoane</button><button class="mare" id="unul" style="${CUL[1]}">Pe un singur telefon</button>`);$('multe').onclick=()=>popRetea();$('unul').onclick=popDuel}
 const duelCu=[null,null];
 const pornImp=L=>{nou('duel',0,L,{t:12,imp:1,vieti:IMPV});intreaba()};
 const popImp=()=>popDuel(1);
 function popDuel(imp){imp=imp===1;[0,1].forEach(i=>{if(!pref.prof.some(p=>p.id===duelCu[i]&&p.rol===i))duelCu[i]=primul(i).id});
-  pop(imp?'Împreună':'Pe un singur telefon',`${imp?'<p class="ajut">Răspundeți pe rând și ajungeți împreună la dragon!</p>':LUNG()}<h3>Copilul</h3>${lista0(0,duelCu[0])}<h3>Părintele</h3>${lista0(1,duelCu[1])}<button class="mare" id="da" style="${VERDE}">Joacă</button>`);if(!imp)legLung();else if(pref.voce)spune([['Răspundeți pe rând și ajungeți împreună la dragon!']],'j');
+  pop(imp?'Împreună':'Pe același ecran',`${imp?'<p class="ajut">Răspundeți pe rând și ajungeți împreună la dragon!</p>':LUNG()}<h3>Copilul</h3>${lista0(0,duelCu[0])}<h3>Părintele</h3>${lista0(1,duelCu[1])}<button class="mare" id="da" style="${VERDE}">Joacă</button>`);if(!imp)legLung();else if(pref.voce)spune([['Răspundeți pe rând și ajungeți împreună la dragon!']],'j');
   legLista((p,b)=>{duelCu[p.rol]=p.id;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))},imp?popImp:popDuel);
   $('da').onclick=()=>{const L=duelCu.map(prof),lip=L.findIndex((p,i)=>!pref.prof.includes(p)||p.rol!==i);if(lip>=0)return anim($('pop').querySelector(`.lp[data-r="${lip}"] .plus`),'bate .4s 3');imp?pornImp(L):porneste('duel',0,L,pref.t)}}
 
@@ -256,7 +256,7 @@ function categorii(){opr();taci();arata('categ');$('categ').innerHTML=`<div clas
   $('cineinv').onclick=()=>popCine('invat');scrollTo(0,0)}
 // Primul nivel netrecut; de la el încolo, bulinele sunt blocate.
 const laCare=cat=>{const s=stl(cat);let i=0;while(i<NIV&&s[i]!=null)i++;return i};
-function drumul(cat,deLa){opr();taci();S=null;const t=CATEG[cat],h=harta(cat),s=stl(cat),la=Math.min(NIV-1,laCare(cat)),gataTot=laCare(cat)>=NIV;arata('harta');
+function drumul(cat,deLa){opr();taci();S=null;const t=CATEG[cat],h=harta(cat),s=stl(cat),la=Math.min(NIV-1,laCare(cat)),gataTot=laCare(cat)>=NIV;arata('harta');$('harta').style.setProperty('--d',t.d);
   $('harta').innerHTML=`<div class="cp" style="--c:${t.c};--d:${t.d}"><button class="inap" aria-label="Înapoi la categorii">‹</button><b>${t.n}</b><span>${stea(1,'width="28"')}${suma3(cat)}</span></div><svg id="hsvg" viewBox="0 0 390 ${h.inalt}">${h.svg}${Array.from({length:NIV},(_,i)=>i).reverse().map(i=>{const [x,y]=punct(i),g=s[i]!=null?1:i===la?2:0;return `<g class="nod ${g===2?'acum':''}" ${g?`role="button" tabindex="0" data-n="${i}" aria-label="Nivelul ${i+1}${g===1?`, ${s[i]} stele`:''}"`:'aria-hidden="true"'}><ellipse cx="${x}" cy="${y+27}" rx="30" ry="9" opacity=".2"/><circle cx="${x}" cy="${y+6}" r="30" fill="${g?t.d:'#8d93a8'}"/><circle cx="${x}" cy="${y}" r="30" fill="${g?t.c:'#b9bed0'}" stroke="#fff" stroke-width="5"/>${g?`<text x="${x}" y="${y+2}" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#fff">${i+1}</text>`:`<g transform="translate(${x} ${y})"><rect x="-11" y="-3" width="22" height="17" rx="4" fill="#fff"/><path d="M-7-3V-8A7 7 0 0 1 7-8V-3" fill="none" stroke="#fff" stroke-width="4"/></g>`}${g===1?[0,1,2].map(j=>`<path transform="translate(${x-20+j*20} ${y+(j===1?42:37)}) scale(1.050)" d="${STEA}" fill="${j<s[i]?'#ffd23f':'#ffffff99'}" stroke="${j<s[i]?'#c98a00':'#0003'}" stroke-width="1.200" stroke-linejoin="round"/>`).join(''):''}</g>`}).join('')}<g id="merg"><g class="mers"><g transform="translate(-31 -92) scale(.62)"><g class="contur">${desen(activ())}</g>${desen(activ())}</g></g></g></svg>`;
   const m=$('merg'),pune=(x,y)=>m.setAttribute('transform',`translate(${x} ${y})`),[x,y]=punct(la);
   const vezi=i=>{const e=$('hsvg').getBoundingClientRect(),k=e.width/390;scrollTo({top:e.top+scrollY+punct(i)[1]*k-innerHeight*.55,behavior:deLa!=null&&!calm.matches?'smooth':'auto'})};
@@ -290,7 +290,7 @@ $('inapn').onclick=()=>drumul(S.cat);
 // Telefonul care face camera (gazda) ține scorul și alege întrebările; toate vorbesc prin mesaje scurte, pe un canal:
 // „net” prin internet (canal.js) sau „lan” fără internet, prin Wi-Fi ori hotspot, doar în aplicația de Android.
 // Mesaje: eu (cine sunt), camera (lista și starea), q (întrebare), r (răspuns), rez (rezultat), urm (mai departe), gata, pa.
-const R={cod:null,gazda:false,juc:[],pct:{},t:30,can:null,tema:0,faza:'lobby'};let ping,plan;
+const TIMP=12,R={cod:null,imp:false,gazda:false,juc:[],pct:{},t:30,can:null,tema:0,faza:'lobby'};let ping,plan;
 const EU=(()=>{let i;try{i=sessionStorage.getItem('trivia-tel')}catch{}if(!i){i='t'+Math.random().toString(36).slice(2,12);try{sessionStorage.setItem('trivia-tel',i)}catch{}}return i})();
 // Coduri ușor de tastat: două cifre vecine pe tastatură, într-un model simplu, de exemplu 112211 sau 454545.
 const VECINE=['12','23','45','56','78','89','14','47','25','58','36','69','80'],MODEL=['aaabbb','ababab','aabbaa','aabbab','aabaab','abbabb','aaaabb','aabbbb','abbbba','abaaba','aababb','abaabb'];
@@ -298,9 +298,10 @@ const codNou=()=>{let [a,b]=rand(VECINE);if(Math.random()<.5)[a,b]=[b,a];return 
 const LANK=()=>!!window.KidsLAN,sta=ms=>new Promise(r=>setTimeout(r,ms));
 const cinesunt=()=>{const p=activ();return{id:EU,nume:p.nume.slice(0,16),rol:p.rol,varsta:p.v,per:p.per,sex:p.sex}};
 const curatJ=j=>({id:String(j.id).slice(0,20),nume:String(j.nume??'').slice(0,16),rol:j.rol?1:0,varsta:Math.max(3,Math.min(99,+j.varsta||6)),...(({per,sex})=>({per,sex}))(chip(j))});
-let felCanal='net';
-function popVersus(){pop('Copii contra părinți',`<button class="mare" id="unul" style="${VERDE}">Pe un singur telefon</button><button class="mare" id="multe" style="${CUL[0]}">Mai multe telefoane, cu internet</button>${LANK()?`<button class="mare" id="fara" style="${CUL[1]}">Mai multe telefoane, fără internet</button><p class="ajut">Fără internet: toate telefoanele stau pe același Wi-Fi sau pe hotspotul unuia dintre ele.</p>`:''}`);$('unul').onclick=popDuel;$('multe').onclick=()=>{felCanal='net';popRetea()};if($('fara'))$('fara').onclick=()=>{felCanal='lan';popRetea()}}
-function popRetea(er=''){if(!pref.prof.length)return editor(null,null,()=>popRetea());pop(felCanal==='lan'?'Fără internet':'Mai multe telefoane',`<h3>Cine joacă pe telefonul ăsta?</h3>${lista0(null,activ().id)}<p class="er" id="er" aria-live="polite">${esc(er)}</p><button class="mare" id="face" style="${VERDE}">Creează o cameră</button><button class="mare" id="intra" style="${CUL[1]}">Am un cod</button>`);
+let felCanal='net',impR=false;
+const popCum=(tit,imp,unul)=>{pop(tit,`<button class="mare" id="unul" style="${VERDE}">Pe același ecran</button><button class="mare" id="multe" style="${CUL[0]}">Dispozitive diferite, cu internet</button>${LANK()?`<button class="mare" id="fara" style="${CUL[1]}">Dispozitive diferite, fără internet</button><p class="ajut">Fără internet: toate dispozitivele stau pe același Wi-Fi sau pe hotspotul unuia dintre ele.</p>`:''}`);const m=f=>()=>{felCanal=f;impR=imp;popRetea()};$('unul').onclick=unul;$('multe').onclick=m('net');if($('fara'))$('fara').onclick=m('lan')};
+const popVersus=()=>popCum('Copii contra părinți',false,()=>popDuel());
+function popRetea(er=''){if(!pref.prof.length)return editor(null,null,()=>popRetea());pop(impR?'Împreună':felCanal==='lan'?'Fără internet':'Dispozitive diferite',`<h3>Cine joacă aici?</h3>${lista0(null,activ().id)}<p class="er" id="er" aria-live="polite">${esc(er)}</p><button class="mare" id="face" style="${VERDE}">Creează o cameră</button><button class="mare" id="intra" style="${CUL[1]}">Am un cod</button>`);
   legLista((p,b)=>{pref.act=p.id;tine();b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))},()=>popRetea());
   $('face').onclick=async()=>{$('face').textContent='Se deschide camera…';try{await creeaza()}catch{inchideCanal();popRetea(NUMERGE())}};$('intra').onclick=()=>popCod()}
 const NUMERGE=()=>felCanal==='lan'?'Nu am putut deschide camera. Verifică dacă Wi-Fi-ul sau hotspotul este pornit.':'Nu m-am putut conecta. Verifică internetul și încearcă din nou.';
@@ -312,16 +313,16 @@ R.trimite=m=>{m.de=EU;if(R.gazda)laGazda(m);else R.can?.trimite(m)};
 const tuturor=m=>{m.de=EU;m.gazda=1;R.can?.trimite(m);laToti(m)};
 // Un cod e al unei singure camere active: întrebăm pe canal dacă răspunde deja o gazdă, iar când toți pleacă, codul e liber.
 async function creeaza(){R.pct={};for(let i=0;i<8;i++){const c=codNou();let ocupat=false;R.can=await deschideCanal(felCanal,c,true,m=>{if(m.t==='camera')ocupat=true;else if(R.gazda)laGazda(m)});if(felCanal==='net'){R.can.trimite({t:'cine',de:EU});await sta(1300)}if(ocupat){R.can.inchide();continue}
-    R.cod=c;R.gazda=true;R.t=pref.t;R.tema=pref.tema%7;R.faza='lobby';R.juc=[{...cinesunt(),vazut:Infinity}];clearInterval(ping);ping=setInterval(()=>{const n=R.juc.length,ac=Date.now();R.juc=R.juc.filter(j=>j.vazut>ac-16000);if(n!==R.juc.length)anunta()},4000);lobby();return}throw Error('plin')}
+    R.cod=c;R.gazda=true;R.imp=impR;R.t=impR?TIMP:pref.t;R.tema=pref.tema%7;R.faza='lobby';R.juc=[{...cinesunt(),vazut:Infinity}];clearInterval(ping);ping=setInterval(()=>{const n=R.juc.length,ac=Date.now();R.juc=R.juc.filter(j=>j.vazut>ac-16000);if(n!==R.juc.length)anunta()},4000);lobby();return}throw Error('plin')}
 async function intra(c){R.pct={};let gasit;const g=new Promise((ok,nu)=>{gasit=ok;setTimeout(()=>nu(Error('gol')),felCanal==='lan'?6000:5000)});g.catch(()=>{});R.gazda=false;R.cod=c;R.ultim=Date.now();
   R.can=await deschideCanal(felCanal,c,false,m=>{if(!m.gazda)return;R.ultim=Date.now();if(m.t==='camera')gasit();laToti(m)});const sal=()=>R.can?.trimite({t:'eu',de:EU,j:cinesunt()});sal();setTimeout(sal,900);await g;clearInterval(ping);
   ping=setInterval(()=>{sal();if(Date.now()-R.ultim>22000){pleaca();acasa();popRetea('Camera s-a închis sau s-a pierdut legătura.')}},4500);lobby()}
-const anunta=()=>tuturor({t:'camera',juc:R.juc.map(({vazut,...j})=>j),tinta:R.t,faza:R.faza});
+const anunta=()=>tuturor({t:'camera',juc:R.juc.map(({vazut,...j})=>j),tinta:R.t,imp:R.imp,faza:R.faza});
 function laGazda(m){const j=R.juc.find(x=>x.id===m.de);if(j&&j.id!==EU)j.vazut=Date.now();
   if(m.t==='cine')return anunta();
   if(m.t==='eu'&&m.j){const nouJ=!j;if(R.juc.length>=12&&nouJ)return;const x={...curatJ(m.j),id:m.de,vazut:Date.now()};if(nouJ)R.juc.push(x);else Object.assign(j,x);anunta();if(nouJ&&R.faza==='joc')reia();return}
   if(m.t==='pa'){R.juc=R.juc.filter(x=>x.id!==m.de);return anunta()}
-  if(m.t==='tinta'){R.t=[10,20,30].includes(m.v)?m.v:30;return anunta()}
+  if(m.t==='tinta'&&!R.imp){R.t=[10,20,30].includes(m.v)?m.v:30;return anunta()}
   if(m.t==='start'&&R.faza!=='joc'&&[0,1].every(i=>R.juc.some(x=>x.rol===i)))return incepe();
   if(m.t==='r'&&j&&R.faza==='joc'&&m.n===M.n&&!M.rez&&j.rol===M.turn)return verdict(!!m.ok,Array.isArray(m.d)?m.d.slice(0,8):[],j);
   if(m.t==='urm'&&R.faza==='joc'&&m.n===M.n&&M.rez)return pasul();
@@ -329,25 +330,26 @@ function laGazda(m){const j=R.juc.find(x=>x.id===m.de);if(j&&j.id!==EU)j.vazut=D
 // ---- partida, ținută de gazdă: M.turn cine răspunde, M.q cozile, M.s scorul ----
 let M=null;
 const cozi=()=>[0,1].map(i=>{const J=R.juc.filter(j=>j.rol===i),v=i?33:Math.round(J.reduce((a,j)=>a+j.varsta,0)/J.length)||6;return coada(i,v,null,activ().vaz)});
-function incepe(){R.faza='joc';R.pct={};M={n:0,turn:0,s:[0,0],q:cozi(),rez:null};anunta();tuturor({t:'incepe',tinta:R.t,tema:R.tema});R.tema=(R.tema+1)%7;clearTimeout(plan);plan=setTimeout(da,3300)}
+function incepe(){R.faza='joc';R.pct={};M={n:0,turn:0,s:[0,0],vieti:IMPV,q:cozi(),rez:null};anunta();tuturor({t:'incepe',tinta:R.t,imp:R.imp,tema:R.tema});R.tema=(R.tema+1)%7;clearTimeout(plan);plan=setTimeout(da,3300)}
 // Cât durează citirea: suma înregistrărilor (7 octeți pe milisecundă la 56 kbps) sau un timp de citit cu ochii.
 const durata=(id,ord)=>{const q=G(id),k=pachet(id),T=[q[2],...(q[0]==='t'?['Adevărat','Fals']:q[0]==='p'?q[3].flat():lista(q)).map(gol)],oct=t=>unde(t,k)?.[1];if(M.turn===0&&T.every(oct))return T.reduce((a,t)=>a+oct(t)/7+160,300);const n=T.join(' ').length;return Math.min(M.turn?5000:8000,700+n*(M.turn?30:65))};
-function da(){const id=M.q[M.turn][0];if(!id)return final2(+(M.s[1]>M.s[0]));const q=G(id),n=q[0]==='t'?2:lista(q).length;let ord=[...Array(n).keys()];if(q[0]!=='t')do ord=mix(ord);while(q[0]==='o'&&ord.every((x,i)=>x===i));M.n++;M.rez=null;M.msg={t:'q',n:M.n,turn:M.turn,id,q,ord,s:M.s,cit:Math.round(durata(id,ord)),vorb:R.juc.find(j=>j.rol===M.turn)?.id};tuturor(M.msg);
+function da(){const id=M.q[M.turn][0];if(!id)return final2(+(M.s[1]>M.s[0]));const q=G(id),n=q[0]==='t'?2:lista(q).length;let ord=[...Array(n).keys()];if(q[0]!=='t')do ord=mix(ord);while(q[0]==='o'&&ord.every((x,i)=>x===i));M.n++;M.rez=null;M.msg={t:'q',n:M.n,turn:M.turn,id,q,ord,s:M.s,vieti:M.vieti,cit:Math.round(durata(id,ord)),vorb:R.juc.find(j=>j.rol===M.turn)?.id};tuturor(M.msg);
   clearTimeout(plan);plan=setTimeout(()=>{if(!M.rez)verdict(false,[],null)},M.msg.cit+TVS+1400)}
-function verdict(ok,d,j){clearTimeout(plan);if(ok){M.s[M.turn]++;if(j)R.pct[j.id]=(R.pct[j.id]||0)+1}const id=M.q[M.turn].shift();if(!ok)M.q[M.turn].splice(Math.min(M.q[M.turn].length,12),0,id);M.rez={t:'rez',n:M.n,ok,d,s:M.s,cine:j?.nume||'',timp:!j};tuturor(M.rez);if(M.s[M.turn]>=R.t){const c=M.turn;plan=setTimeout(()=>final2(c),2600)}}
-const pasul=()=>{if(M.s[M.turn]>=R.t)return final2(M.turn);M.turn=1-M.turn;da()};
-const final2=c=>{clearTimeout(plan);R.faza='gata';tuturor({t:'gata',castig:c,s:M.s,pct:R.pct});anunta()};
+function verdict(ok,d,j){clearTimeout(plan);if(ok){M.s[M.turn]++;if(j)R.pct[j.id]=(R.pct[j.id]||0)+1}else M.vieti--;const id=M.q[M.turn].shift();if(!ok)M.q[M.turn].splice(Math.min(M.q[M.turn].length,12),0,id);M.rez={t:'rez',n:M.n,ok,d,s:M.s,vieti:M.vieti,cine:j?.nume||'',timp:!j};tuturor(M.rez);if(gataM()){const c=M.turn;plan=setTimeout(()=>final2(c),2600)}}
+const gataM=()=>R.imp?M.s[0]+M.s[1]>=R.t||M.vieti<=0:M.s[M.turn]>=R.t;
+const pasul=()=>{if(gataM())return final2(M.turn);M.turn=1-M.turn;da()};
+const final2=c=>{clearTimeout(plan);R.faza='gata';tuturor({t:'gata',castig:c,s:M.s,vieti:M.vieti,pct:R.pct});anunta()};
 const reia=()=>{if(M?.msg&&!M.rez)R.can.trimite({...M.msg,cit:0,de:EU,gazda:1})};
 // ---- ce face fiecare telefon cu mesajele gazdei ----
-const nouS=()=>{const a=activ(),adv=R.juc.find(j=>j.rol!==a.rol);pune(a);if(adv)ACUM[adv.rol]=chip(adv);S={mod:'retea',rol:a.rol,pid:[a.id,a.id],turn:0,s:[0,0],v:[6,33],q:[[],[]],sc:R.temaA||0,bune:0,tot:0,vieti:3,rest:0,t:R.t,stiute:{},lista:[],n:0};scAcum=-1};
+const nouS=()=>{const a=activ(),adv=R.juc.find(j=>j.rol!==a.rol);pune(a);if(adv)ACUM[adv.rol]=chip(adv);S={mod:'retea',rol:a.rol,pid:[a.id,a.id],turn:0,s:[0,0],v:[6,33],q:[[],[]],sc:R.temaA||0,bune:0,tot:0,vieti:IMPV,imp:R.imp,rest:0,t:R.t,stiute:{},lista:[],n:0};scAcum=-1};
 function laToti(m){
-  if(m.t==='camera'){if(!R.gazda)R.juc=m.juc.map(curatJ);R.t=m.tinta;if(!R.gazda)R.faza=m.faza;if(!$('lobby').hidden)lobby();else if(m.faza==='lobby'&&R.revine){R.revine=false;lobby()}}
-  else if(m.t==='incepe'){R.temaA=m.tema%7;R.t=m.tinta;S=null;taci();inchide();numara(3)}
+  if(m.t==='camera'){if(!R.gazda)R.juc=m.juc.map(curatJ);R.t=m.tinta;R.imp=!!m.imp;if(!R.gazda)R.faza=m.faza;if(!$('lobby').hidden)lobby();else if(m.faza==='lobby'&&R.revine){R.revine=false;lobby()}}
+  else if(m.t==='incepe'){R.temaA=m.tema%7;R.t=m.tinta;R.imp=!!m.imp;S=null;taci();inchide();numara(3)}
   else if(m.t==='q'){$('num').hidden=true;if(S?.mod!=='retea')nouS();const c=ACUM[m.turn],j=R.juc.find(x=>x.rol===m.turn&&x.id===m.vorb);if(j&&m.turn!==S.rol)ACUM[m.turn]=chip(j);if(JSON.stringify(c)!==JSON.stringify(ACUM[m.turn]))scAcum=-1;
-    Object.assign(S,{n:m.n,turn:m.turn,s:m.s.slice(),cref:m.id,cq:m.q,ord:m.ord,d:[],a:null,el:0,gr:0,dus:false,cit:m.cit,vorb:m.vorb===EU&&m.cit>0});adu([m.id]);inchideNu();intreaba();misca(S.turn,'hai')}
-  else if(m.t==='rez'&&S?.mod==='retea'&&m.n===S.n&&!S.a){opr();taci();S.d=m.d;S.s=m.s.slice();S.a={ok:m.ok,p:1,timp:m.timp,laud:m.ok?`${m.cine?esc(m.cine)+': ':''}${rand(LAUDE)}`:''};if(S.turn===S.rol){const z=activ().vaz,k=semn(S.cq);z[k]=(z[k]||0)+1;tine()}inchideNu();deseneaza();misca(S.turn,m.ok?'hai':'sup');m.ok?sunet.da():sunet.nu();const b=$('op').getBoundingClientRect();if(m.ok)stropi(b.left+b.width/2,b.top+60,28,150);
+    Object.assign(S,{n:m.n,turn:m.turn,s:m.s.slice(),vieti:m.vieti,cref:m.id,cq:m.q,ord:m.ord,d:[],a:null,el:0,gr:0,dus:false,cit:m.cit,vorb:m.vorb===EU&&m.cit>0});adu([m.id]);inchideNu();intreaba();misca(S.turn,'hai')}
+  else if(m.t==='rez'&&S?.mod==='retea'&&m.n===S.n&&!S.a){opr();taci();S.d=m.d;S.s=m.s.slice();S.vieti=m.vieti;S.a={ok:m.ok,p:1,timp:m.timp,laud:m.ok?`${m.cine?esc(m.cine)+': ':''}${rand(LAUDE)}`:''};if(S.turn===S.rol){const z=activ().vaz,k=semn(S.cq);z[k]=(z[k]||0)+1;tine()}inchideNu();deseneaza();misca(S.turn,m.ok?'hai':'sup');m.ok?sunet.da():sunet.nu();const b=$('op').getBoundingClientRect();if(m.ok)stropi(b.left+b.width/2,b.top+60,28,150);
     if(S.turn===0&&S.rol===0&&pref.voce&&S.vorb)setTimeout(()=>{if(S?.a)spune([[m.ok?rand(LAUDE):rand(BLAND)],...(m.ok?[]:[['Răspunsul corect este:'],...corecte(S.cq).map(x=>[gol(x)])])],pachet(S.cref))},600)}
-  else if(m.t==='gata'){R.pct=m.pct||{};if(S?.mod==='retea'){S.s=m.s.slice();sfarsit(m.castig?1:0)}}
+  else if(m.t==='gata'){R.pct=m.pct||{};if(S?.mod==='retea'){S.s=m.s.slice();S.vieti=m.vieti;sfarsit(m.castig?1:0)}}
   else if(m.t==='inchis'&&!R.gazda){pleaca();acasa();popRetea('Cel care a făcut camera a ieșit.')}}
 function numara(i){const n=$('num');n.hidden=false;if(pref.voce&&i===3)spune([['Pregătiți? Start!']],'comun');const p=()=>{if(!R.cod||S?.mod==='retea'||!i){if(!R.cod)n.hidden=true;return}n.innerHTML=`<span>${i--}</span>`;nota(520,0,.15);setTimeout(p,900)};p()}
 // „Nu e rândul tău”: personajul echipei care răspunde face „nu” din deget
@@ -355,8 +357,8 @@ let tnu;const inchideNu=()=>{clearTimeout(tnu);$('nu').hidden=true};
 function nuAcum(){if(S.a)return;const k=S.turn,e=$('nu');e.hidden=false;e.innerHTML=`<div>${tot(ACUM[k])}<i>☝️</i>Nu, nu, nu!<br>E rândul ${k?'părinților':'copiilor'}!</div>`;[392,330,392,330].forEach((f,i)=>nota(f,i*.16,.14,.12,'sine'));if(pref.voce)spune([[k?'Nu, nu, nu! E rândul părinților!':'Nu, nu, nu! E rândul copiilor!']],'comun');clearTimeout(tnu);tnu=setTimeout(inchideNu,2600)}
 $('nu').onclick=inchideNu;
 function lobby(){S=null;arata('lobby');const j=i=>R.juc.filter(x=>x.rol===i),pot=j(0).length&&j(1).length;
-  $('lobby').innerHTML=`<div class="tt"><button class="inap" id="iesi" aria-label="Ieși din cameră">‹</button><h1>Camera</h1></div><div class="codul">Codul camerei<b>${R.cod}</b></div><div class="ech2">${[0,1].map(i=>`<div><h3>${i?'Părinți':'Copii'}</h3>${j(i).map(x=>`<div class="juc" style="background:${i?'#2272cf':'#d9437f'}">${fata(chip(x))}<span>${esc(x.nume)}</span></div>`).join('')||'<p class="ajut">Așteptăm jucători</p>'}</div>`).join('')}</div>${LUNG()}<button class="mare" id="hai" style="${VERDE}">${pot?'Începem jocul':'Mai trebuie '+(j(0).length?'un părinte':'un copil')}</button><p class="ajut">${felCanal==='lan'?'Celelalte telefoane trebuie să fie pe același Wi-Fi sau pe hotspotul acestui telefon. Acolo alegeți Joc Versus, fără internet, „Am un cod”.':'Pe celălalt telefon alegeți Joc Versus, apoi „Am un cod”.'}</p>`;
-  $('lung').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===R.t));legLung(()=>R.trimite({t:'tinta',v:pref.t}));$('iesi').onclick=()=>{pleaca();acasa()};
+  $('lobby').innerHTML=`<div class="tt"><button class="inap" id="iesi" aria-label="Ieși din cameră">‹</button><h1>${R.imp?'Împreună':'Camera'}</h1></div><div class="codul">Codul camerei<b>${R.cod}</b></div><div class="ech2">${[0,1].map(i=>`<div><h3>${i?'Părinți':'Copii'}</h3>${j(i).map(x=>`<div class="juc" style="background:${i?'#2272cf':'#d9437f'}">${fata(chip(x))}<span>${esc(x.nume)}</span></div>`).join('')||'<p class="ajut">Așteptăm jucători</p>'}</div>`).join('')}</div>${R.imp?'<p class="ajut">Răspundeți pe rând și ajungeți împreună la dragon!</p>':LUNG()}<button class="mare" id="hai" style="${VERDE}">${pot?'Începem jocul':'Mai trebuie '+(j(0).length?'un părinte':'un copil')}</button><p class="ajut">${felCanal==='lan'?`Celelalte telefoane trebuie să fie pe același Wi-Fi sau pe hotspotul acestui telefon. Acolo alegeți ${R.imp?'Împreună':'Joc Versus'}, fără internet, „Am un cod”.`:`Pe celălalt dispozitiv alegeți ${R.imp?'Împreună':'Joc Versus'}, cu internet, apoi „Am un cod”.`}</p>`;
+  if(!R.imp)$('lung').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===R.t));if(!R.imp)legLung(()=>R.trimite({t:'tinta',v:pref.t}));$('iesi').onclick=()=>{pleaca();acasa()};
   $('hai').onclick=()=>{if(!pot)return $('lobby').querySelectorAll('.ech2>div').forEach((e,i)=>{if(!j(i).length)anim(e,'bate .4s 2')});R.trimite({t:'start'})}}
 function revansa(){R.revine=true;R.trimite({t:'lobby'});if(R.faza==='lobby')lobby()}
 function pleaca(){if(R.can){try{R.can.trimite(R.gazda?{t:'inchis',gazda:1,de:EU}:{t:'pa',de:EU})}catch{}}const c=R.can;R.can=null;setTimeout(()=>c?.inchide(),300);clearInterval(ping);clearTimeout(plan);R.cod=null;R.gazda=false;R.juc=[];R.faza='lobby';if(S?.mod==='retea')S=null}
