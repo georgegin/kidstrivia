@@ -340,7 +340,8 @@ function da(){const id=M.q[M.turn][0];if(!id)return final2(+(M.s[1]>M.s[0]));con
 function verdict(ok,d,j,rapid){clearTimeout(plan);if(ok){M.s[M.turn]++;if(j)R.pct[j.id]=(R.pct[j.id]||0)+1}if(R.imp)LUPTA.raspuns(M.L,ok,rapid);const id=M.q[M.turn].shift();if(!ok)M.q[M.turn].splice(Math.min(M.q[M.turn].length,12),0,id);M.rez={t:'rez',n:M.n,ok,d,s:M.s,L:M.L,cine:j?.nume||'',timp:!j};tuturor(M.rez);if(R.imp){if(ok)plan=setTimeout(singur,45000)}else if(gataM()){const c=M.turn;plan=setTimeout(()=>final2(c),2600)}}
 const gataM=()=>R.imp?LUPTA.gata(M.L):M.s[M.turn]>=R.t;
 // Lupta: gazda socotește lovitura, o arată tuturor și, după animație, trece la întrebarea următoare
-const loveste=ev=>{if(M.lov)return;M.lov=true;clearTimeout(plan);tuturor({t:'lov',n:M.n,ev});plan=setTimeout(()=>{if(gataM())return final2(0);M.turn=1-M.turn;da()},DR.durata(ev)+900)};
+const loveste=ev=>{if(M.lov)return;M.lov=true;clearTimeout(plan);tuturor({t:'lov',n:M.n,ev});plan=setTimeout(dupaLov,DR.durata(ev)+900)};
+const dupaLov=()=>{clearTimeout(plan);if(gataM())return final2(0);M.turn=1-M.turn;da()};
 const singur=()=>{const k=Math.random()*M.L.cart.length|0;loveste(LUPTA.atac(M.L,k,M.turn))};
 const pasul=()=>{if(R.imp){if(!M.rez.ok&&!M.lov)loveste(LUPTA.gresit(M.L));return}if(gataM())return final2(M.turn);M.turn=1-M.turn;da()};
 const final2=c=>{clearTimeout(plan);R.faza='gata';tuturor({t:'gata',castig:c,s:M.s,L:M.L,pct:R.pct});anunta()};
@@ -354,7 +355,7 @@ function laToti(m){
     Object.assign(S,{n:m.n,turn:m.turn,s:m.s.slice(),L:m.L?{...m.L}:S.L,cref:m.id,cq:m.q,ord:m.ord,d:[],a:null,el:0,gr:0,dus:false,cit:m.cit,vorb:m.vorb===EU&&m.cit>0});adu([m.id]);inchideNu();DR.inchide();intreaba();misca(S.turn,'hai')}
   else if(m.t==='rez'&&S?.mod==='retea'&&m.n===S.n&&!S.a){opr();taci();S.d=m.d;S.s=m.s.slice();if(m.L)S.L={...m.L};S.a={ok:m.ok,p:1,timp:m.timp,laud:m.ok?`${m.cine?esc(m.cine)+': ':''}${rand(LAUDE)}`:''};if(S.turn===S.rol){const z=activ().vaz,k=semn(S.cq);z[k]=(z[k]||0)+1;tine()}inchideNu();deseneaza();misca(S.turn,m.ok?'hai':'sup');m.ok?sunet.da():sunet.nu();const b=$('op').getBoundingClientRect();if(m.ok)stropi(b.left+b.width/2,b.top+60,28,150);
     if(S.turn===0&&S.rol===0&&pref.voce&&S.vorb)setTimeout(()=>{if(S?.a)spune([[m.ok?rand(LAUDE):rand(BLAND)],...(m.ok?[]:[['Răspunsul corect este:'],...corecte(S.cq).map(x=>[gol(x)])])],pachet(S.cref))},600)}
-  else if(m.t==='lov'&&S?.mod==='retea'&&m.n===S.n){taci();const L0={...S.L};S.L={...m.ev.at(-1).L};$('foaie').hidden=true;DR.joaca(L0,m.ev)}
+  else if(m.t==='lov'&&S?.mod==='retea'&&m.n===S.n){taci();const L0={...S.L};S.L={...m.ev.at(-1).L};$('foaie').hidden=true;const n=m.n;DR.joaca(L0,m.ev,()=>{if(R.gazda&&M?.lov&&M.n===n){clearTimeout(plan);plan=setTimeout(dupaLov,900)}})}
   else if(m.t==='gata'){R.pct=m.pct||{};if(S?.mod==='retea'){S.s=m.s.slice();if(m.L)S.L=m.L;sfarsit(m.castig?1:0)}}
   else if(m.t==='inchis'&&!R.gazda){pleaca();acasa();popRetea('Cel care a făcut camera a ieșit.')}}
 function numara(i){const n=$('num');n.hidden=false;if(pref.voce&&i===3)spune([['Pregătiți? Start!']],'comun');const p=()=>{if(!R.cod||S?.mod==='retea'||!i){if(!R.cod)n.hidden=true;return}n.innerHTML=`<span>${i--}</span>`;nota(520,0,.15);setTimeout(p,900)};p()}
