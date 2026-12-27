@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'ro.kidstrivia.app'
+  compileSdk 35
+  defaultConfig {
+    applicationId 'ro.kidstrivia.app'
+    minSdk 24
+    targetSdk 35
+    versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+    versionName "1.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+  }
+  // Cheia de semnare stă în secretele repo-ului; fără ele, se folosește cheia de probă a build-ului.
+  signingConfigs {
+    joc {
+      def f = file("${rootDir}/cheie.jks")
+      if (f.exists()) { storeFile f; storePassword System.getenv('CHEIE_PAROLA'); keyAlias 'kidstrivia'; keyPassword System.getenv('CHEIE_PAROLA') }
+    }
+  }
+  buildTypes { release { minifyEnabled false; signingConfig file("${rootDir}/cheie.jks").exists() ? signingConfigs.joc : signingConfigs.debug } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  // Jocul intră în aplicație ca să meargă și la prima pornire fără internet
+  sourceSets { main { assets.srcDirs = ["${rootDir}/../site"] } }
+  androidResources { noCompress 'mp3', 'woff2' }
+  lint { abortOnError false; checkReleaseBuilds false }
+}

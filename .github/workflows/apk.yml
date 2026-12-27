@@ -1,0 +1,31 @@
+name: Aplicația Android
+on:
+  push:
+    branches: [main]
+    paths: ['aplicatie/**', '.github/workflows/apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - name: Cheia de semnare
+        env: { CHEIE: '${{ secrets.CHEIE_JKS }}' }
+        run: if [ -n "$CHEIE" ]; then echo "$CHEIE" | base64 -d > aplicatie/cheie.jks; fi
+      - name: Construiește APK-ul
+        env: { CHEIE_PAROLA: '${{ secrets.CHEIE_PAROLA }}' }
+        run: cd aplicatie && gradle assembleRelease --no-daemon && cp app/build/outputs/apk/release/app-release.apk ../KidsTrivia.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: KidsTrivia, path: KidsTrivia.apk }
+      - name: Pune APK-ul la descărcat
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          # Fără cheia de semnare în secrete, APK-ul de probă merge separat și se semnează de mână
+          if [ -f aplicatie/cheie.jks ]; then E=aplicatie; T="KidsTrivia pentru Android"; else E=proba; T="APK de probă, încă nesemnat cu cheia jocului"; fi
+          gh release create $E KidsTrivia.apk --title "$T" --notes "$T" --latest=false || gh release upload $E KidsTrivia.apk --clobber

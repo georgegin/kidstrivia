@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">KidsTrivia</string>
+  <color name="cer">#8fdcf5</color>
+  <style name="Joc" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/cer</item>
+    <item name="android:windowFullscreen">true</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+  </style>
+</resources>
