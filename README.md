@@ -4,7 +4,7 @@ Joc de trivia în română pentru copii de la 3 ani și pentru părinți. Se joa
 
 - `site/`: jocul, exact cum apare pe https://georgegin.github.io/kidstrivia/. Ramura `gh-pages` este o copie a acestui dosar.
 - `aplicatie/`: rama pentru Android. Arată site-ul pe tot ecranul, îl ține în telefon pentru când nu e internet și leagă telefoanele între ele pe același Wi-Fi sau hotspot. Când se schimbă site-ul, aplicația se actualizează singură, fără alt APK.
-- Lupta cu dragonul: regulile sunt la începutul fișierului `site/dragon.js`, iar situațiile și contraatacurile în `site/lupta-date.js`.
+- Lupta cu dragonul: regulile sunt în `site/dragon.js`, situațiile și contraatacurile în `site/lupta-date.js`, iar cele 144 de scene animate în `site/scene-lupta.js`.
 - `date/intrebari.json`: întrebările cu care a fost umplut tabelul `kidstrivia_intrebari` din Supabase.
 - `unelte/`: `site.py` face `site/` din dosarul jocului, iar `intrebari.js` face `date/intrebari.json`.
 

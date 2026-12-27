@@ -1,15 +1,15 @@
 {
 "fisiere": {
 "canal.js": "bb072687e2914f3ac2f8",
-"config.js": "b1eb6b536bc49556725c",
-"dragon.js": "769580a3129d98f15d53",
+"config.js": "5109e371d489cb4597a1",
+"dragon.js": "9401f1d34278add4dab9",
 "harti.js": "f97e2bacf1df7e4c589a",
 "icoane/192.png": "1292f90409beb13efb30",
 "icoane/512.png": "fddc90bbe993e59d63ea",
 "icoane/512m.png": "208174f383a2a7f1b15e",
-"index.html": "a4020c6a0b9b7fa515f0",
+"index.html": "6e1b40862e9030b3896a",
 "intrebari.js": "79112518bb4d5c5d7a50",
-"joc.js": "15ed6382427de1d61426",
+"joc.js": "714610aec78c71860e16",
 "jocuri-date.js": "a2dc3261e14699f7c8b8",
 "jocuri.js": "342d8e473b174c0e4369",
 "jocuri2.js": "b70135deed89ed7c119c",
@@ -20,11 +20,12 @@
 "litere/baloo-2-latin-ext-600-normal.woff2": "a9e09f1ca282603a880c",
 "litere/baloo-2-latin-ext-700-normal.woff2": "3557da02e5d85b075764",
 "litere/baloo.css": "f2e1c9cfdc15f2bba1cd",
-"lupta-date.js": "01aed5b1d8c8ccacdc83",
+"lupta-date.js": "2c756d14a3bb4a1b8044",
 "manifest.webmanifest": "b0ad4aac58b96a34ee6d",
 "meniu.js": "3a4812105eb1caf3f562",
 "muzica.mp3": "da9e2c7c2fa4998f177f",
 "personaje.js": "9aeb7d64e69ae45aba91",
+"scene-lupta.js": "17ccdf9245fe4ffd598f",
 "scene.js": "b0b460791865691b761e",
 "voce-comun-0.mp3": "06360083a593edf0d0a8",
 "voce-d-0.mp3": "caf1cfcbfd9d790c3284",
@@ -196,5 +197,5 @@
 "voce-parinti-9.mp3": "f35db775a62614313498",
 "voce.js": "93ffa20bd057353c9e43"
 },
-"v": "ed9f1a16ff68"
+"v": "2bc209410c4b"
 }
