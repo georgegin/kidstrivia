@@ -7,7 +7,7 @@ const NUME={memorie:['Memorie','#26a052','#17783a'],sunete:['Ce se aude?','#e564
 const cap=(k,x='')=>`<div class="mcap"><button class="inap" id="mina" aria-label="Înapoi">${ICN.inapoi}</button><h1>${NUME[k][0]}</h1>${x}</div>`;
 const ecran=(k,h,inapoi)=>{viu++;taci();clearTimeout(raftar);arata('mic');M.style.setProperty('--c',NUME[k][1]);M.style.setProperty('--d',NUME[k][2]);M.innerHTML=h;$('mina').onclick=inapoi;scrollTo(0,0)};
 // Citește pe rând textele [text, element]; cu vocea oprită sau neînregistrată, așteaptă cât să fie citite. Abia apoi se cheamă gata().
-const zice=(L,gata)=>{const eu=viu,f=()=>{if(eu===viu)gata?.()};if(pref.voce&&L.every(x=>unde(x[0],'j')))spune(L,'j',f);else{taci();clearTimeout(raftar);raftar=setTimeout(f,Math.min(7000,600+L.map(x=>x[0]).join(' ').length*55))}};
+const zice=(L,gata)=>{const eu=viu,f=()=>{if(eu===viu)gata?.()};if(pref.voce)spune(L,'j',f);else{taci();clearTimeout(raftar);raftar=setTimeout(f,Math.min(7000,600+L.map(x=>x[0]).join(' ').length*55))}};
 const lib=x=>{liber=x;M.querySelectorAll('.mop').forEach(e=>e.classList.toggle('ascult',!x))};
 const nuInca=()=>{sunet.nu();const b=$('mzi');b&&anim(b,'bate .35s 2')};
 const difuz='<svg viewBox="0 0 24 24" width="32" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z" fill="currentColor"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>';
@@ -30,7 +30,7 @@ function sir(k,R,laFinal,inapoi){let i=0,bune=0;const pas=()=>{const r=R[i],ord=
     $('mmai').onclick=()=>{taci();if(++i<R.length)pas();else laFinal(bune,R.length)}}};pas()}
 const steleD=(b,n)=>b===n?3:b>=n*.6?2:1;
 function final(k,{t,s,img,txt,extra=''},iar,inapoi){ecran(k,`${cap(k)}<main class="mcard mfin"><div class="mimg">${img||tot(activ())}</div>${s?`<div class="st4">${[0,1,2].map(x=>stea(x<s)).join('')}</div>`:''}<h2>${t}</h2>${txt?`<p>${txt}</p>`:''}${extra}${iar?`<button class="mare" id="miar" style="${VERDE}">Joacă din nou</button>`:''}<button class="mare" id="mgata" style="--c:#2272cf;--d:#164f94">${iar?'Alt joc':'Înapoi'}</button></main>`,inapoi);
-  sunet.fin();[0,400].forEach(d=>setTimeout(()=>stropi(innerWidth/2,innerHeight*.35,34,170),d));if(iar)$('miar').onclick=iar;$('mgata').onclick=inapoi}
+  sunet.fin();if(pref.voce&&FINJ.includes(t)){const v=viu;setTimeout(()=>{if(v===viu)spune([[t],...(txt&&/^(\d+) răsp/.test(txt)&&+RegExp.$1?[[buneV(+RegExp.$1)]]:[])],'u')},700)}[0,400].forEach(d=>setTimeout(()=>stropi(innerWidth/2,innerHeight*.35,34,170),d));if(iar)$('miar').onclick=iar;$('mgata').onclick=inapoi}
 const incheie=(k,b,n,iar)=>{const s=steleD(b,n),D=date();D.st[k]=Math.max(D.st[k]||0,s);tine();final(k,{t:b===n?'Le-ai știut pe toate!':'Ai jucat foarte bine!',s,txt:`${b} răspunsuri bune din ${n}`},iar,acasa)};
 // Alege din listă întâi ce nu a mai apărut de curând
 const alege=(k,L,n)=>{const D=date(),u=D['u_'+k]??=[];let l=L.map((x,i)=>i).filter(i=>!u.includes(i));if(l.length<n){D['u_'+k]=[];l=L.map((_,i)=>i)}l=mix(l).slice(0,n);D['u_'+k].push(...l);tine();return l.map(i=>L[i])};
@@ -40,7 +40,7 @@ const NIVM=[[2,3],[2,4],[3,4],[4,4],[4,5]];
 function memorie(n=Math.min(date().mem,NIVM.length-1)){const [c,r]=NIVM[n],P=mix(J.memorie).slice(0,c*r/2),L=mix([...P,...P]);let sus=[],gas=0,gres=0,stau=false;const vaz=new Set();
   ecran('memorie',`${cap('memorie',`<div class="pct">${NIVM.map((_,x)=>`<i class="${x<n?'f':x===n?'a':''}"></i>`).join('')}</div>`)}<div class="mem" style="grid-template-columns:repeat(${c},1fr);--r:${r};--kc:${c};--kr:${r}">${L.map((x,i)=>`<button data-k="${i}" aria-label="Cartonașul ${i+1}"><span class="spate">${stea(1)}</span><span class="fatac"><i>${parti(x)[0]}</i><b>${gol(x)}</b></span></button>`).join('')}</div>`,acasa);
   zice([['Găsește perechile!']]);const b=[...M.querySelectorAll('.mem button')];
-  M.querySelector('.mem').onclick=e=>{const g=e.target.closest('button');if(!g||stau||g.classList.contains('sus'))return;const i=+g.dataset.k;g.classList.add('sus');nota(520+i*18,0,.12);sus.push(i);if(sus.length===1&&pref.voce)spune([[gol(L[i])]],'j');if(sus.length<2){return}
+  M.querySelector('.mem').onclick=e=>{const g=e.target.closest('button');if(!g||stau||g.classList.contains('sus'))return;const i=+g.dataset.k;g.classList.add('sus');nota(520+i*18,0,.12);sus.push(i);if(pref.voce&&(sus.length===1||L[sus[0]]!==L[i]))spune([[gol(L[i])]],'j');if(sus.length<2){return}
     const [x,y]=sus,ok=L[x]===L[y];sus=[];stau=true;if(ok){gas++;setTimeout(()=>{stau=false;[x,y].forEach(z=>{b[z]?.classList.add('gasit');const q=b[z].getBoundingClientRect();stropi(q.left+q.width/2,q.top+q.height/2,12,80,0)});sunet.da();if(pref.voce)spune([[gol(L[x])],[rand(LAUDE)]],'j');if(gas===P.length){const D=date(),s=gres<=P.length*.6?3:gres<=P.length*1.4?2:1;D.mem=Math.max(D.mem,Math.min(n+1,NIVM.length-1));D.st.memorie=Math.max(D.st.memorie||0,s);tine();const v=viu;setTimeout(()=>{if(v===viu)final('memorie',{t:'Ai găsit toate perechile!',s,extra:n<NIVM.length-1?`<button class="mare" id="murm" style="--c:#e5641a;--d:#bb4a0a">Mai multe cartonașe</button>`:''},()=>memorie(n),acasa);if($('murm'))$('murm').onclick=()=>memorie(n+1)},1700)}},450)}
     else{if(vaz.has(x)||vaz.has(y))gres++;[x,y].forEach(z=>vaz.add(z));const v=viu;setTimeout(()=>{if(v!==viu)return;[x,y].forEach(z=>b[z].classList.remove('sus'));stau=false},1150)}}}
 
@@ -75,16 +75,16 @@ const litere=()=>{const mic=activ().v<=4;sir('litere',alege('litere',LITERE,6).m
 const azi=(d=new Date())=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 function provocare(){const D=date(),z=azi(),gataAzi=D.zi===z,A=J.abtibilduri;
   ecran('provocare',`${cap('provocare')}<main class="mcard mfin"><div class="mimg mic1">${tot(activ())}</div><h2>${gataAzi?'Ai terminat provocarea de azi!':'Cinci întrebări, un abțibild'}</h2><p>${D.sir>1?`Ai jucat ${D.sir} zile la rând. `:''}${gataAzi?'Mâine te așteaptă alta.':''}</p>${gataAzi?'':`<button class="mare" id="mhai" style="${VERDE}">Hai să începem</button>`}<h3>Albumul tău: ${D.alb.length} din ${A.length}</h3><div class="alb">${A.map((x,i)=>`<i class="${D.alb.includes(i)?'are':''}">${D.alb.includes(i)?x:'?'}</i>`).join('')}</div></main>`,acasa);
-  if(gataAzi)return;zice([['Hai la provocarea zilei!']]);$('mhai').onclick=()=>{const p=activ(),ids=coada(p.rol,p.v,'c',p.vaz).slice(0,5);adu(ids);
+  if(gataAzi)return zice([[ZUI.provG]]);zice([['Hai la provocarea zilei!']]);$('mhai').onclick=()=>{const p=activ(),ids=coada(p.rol,p.v,'c',p.vaz).slice(0,5);adu(ids);
     sir('provocare',ids.map(id=>{const q=G(id);return{img:q[5]?`<span class="sir1">${q[5]}</span>`:'',q:q[2],op:q[3],fapt:q[4],p:pachet(id)}}),b=>{const D=date(),ieri=new Date();ieri.setDate(ieri.getDate()-1);D.sir=D.zi===azi(ieri)?D.sir+1:1;D.zi=azi();const l=A.map((_,i)=>i).filter(i=>!D.alb.includes(i)),n=l.length?rand(l):null;if(n!==null)D.alb.push(n);ids.forEach(id=>{const q=K.semn(G(id));p.vaz[q]=(p.vaz[q]||0)+1});tine();
-      final('provocare',{t:n===null?'Albumul tău este complet!':'Ai câștigat un abțibild nou!',img:`<span class="abt">${A[n??0]}</span>`,txt:`${b} răspunsuri bune din 5`},null,provocare);if(n!==null)zice([['Ai câștigat un abțibild nou!']])},provocare)}}
+      final('provocare',{t:n===null?'Albumul tău este complet!':'Ai câștigat un abțibild nou!',img:`<span class="abt">${A[n??0]}</span>`,txt:`${b} răspunsuri bune din 5`},null,provocare);},provocare)}}
 
 // ---- 6. Detectivul ----
 const detectiv=()=>sir('detectiv',alege('detectiv',J.detectiv,4).map(([op,a,b,c,fapt])=>({img:'<span>🕵️</span>',q:'Cine sunt eu?',op,fapt,ind:[a,b,c]})),(b,n)=>incheie('detectiv',b,n,detectiv),acasa);
 
 // ---- 7. În jurul lumii: o ștampilă pentru fiecare țară ----
 function lume(){const D=date();ecran('lume',`${cap('lume')}<main class="mcard"><h3 class="mpas">Pașaportul tău: ${Object.keys(D.sta).length} din ${J.lume.length} ștampile</h3><div class="tari">${J.lume.map(([s,n,e],i)=>`<button data-t="${i}" class="${D.sta[i]?'are':''}"><i>${e}</i><b>${n}</b><span>${s}</span>${D.sta[i]?`<em>${[1,2,3].map(x=>stea(x<=D.sta[i])).join('')}</em>`:''}</button>`).join('')}</div></main>`,acasa);
-  M.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const i=+b.dataset.t,[s,n,e,...Q]=J.lume[i],joc=()=>sir('lume',Q.map(([q,op,fapt])=>({img:`<span>${e}</span><small>${s} ${n}</small>`,q,op,fapt})),(b,m)=>{const D=date();D.sta[i]=Math.max(D.sta[i]||0,steleD(b,m));tine();final('lume',{t:`Ștampila: ${n}`,s:steleD(b,m),img:`<span class="stamp">${e}<small>${n}</small></span>`,txt:'Ai primit o ștampilă în pașaport!'},joc,lume);zice([['Ai primit o ștampilă în pașaport!']])},lume);joc()})}
+  zice([[ZUI.tara]]);M.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const i=+b.dataset.t,[s,n,e,...Q]=J.lume[i],joc=()=>sir('lume',Q.map(([q,op,fapt])=>({img:`<span>${e}</span><small>${s} ${n}</small>`,q,op,fapt})),(b,m)=>{const D=date();D.sta[i]=Math.max(D.sta[i]||0,steleD(b,m));tine();final('lume',{t:`Ștampila: ${n}`,s:steleD(b,m),img:`<span class="stamp">${e}<small>${n}</small></span>`,txt:'Ai primit o ștampilă în pașaport!'},joc,lume);zice([['Ai primit o ștampilă în pașaport!']])},lume);joc()})}
 
 const K2={...K,M,cap,ecran,zice,date,final,sir,steleD,incheie,difuz,NUME,viuF:()=>viu},F2=jocuri2(K2);
 const F={...F2,doctor:doctorN(K2),gradina:gradinaN(K2),memorie,sunete,simte,litere,provocare,detectiv,lume};
