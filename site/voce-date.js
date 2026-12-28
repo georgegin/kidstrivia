@@ -1,0 +1,9 @@
+// Replicile din jurul jocurilor (pachetul „u”): titluri, ferestre, finaluri. Orice text de aici are nevoie de o înregistrare.
+const ZUI={cine:'Cine joacă?',versus:'Copii contra părinți!',lupta:'Lupta cu dragonul!',cum:'Alegeți cum jucați!',acelasi:'Pe același ecran.',diferite:'Dispozitive diferite.',cate:'Câte răspunsuri bune trebuie?',cod:'Scrie codul camerei!',lobby:'Așteptăm jucătorii!',jucatori:'Alege jucătorul!',profil:'Fă-ți profilul!',pers:'Alege-ți personajul!',
+azi:'Ce învățăm azi?',drum:'Alege nivelul!',nivel:'Nivel trecut!',gataDrum:'Drum terminat!',st:['Mai încearcă, vei primi și stele!','Ai primit o stea!','Ai primit două stele!','Ai primit trei stele!'],record:'Este un nou record!',scapat:'Dragonul a scăpat!',prieten:'De azi este prietenul vostru!',
+provG:'Ai terminat provocarea de azi! Mâine te așteaptă alta.',tara:'Alege o țară!',strans:'Ai strâns',client:'Vine un client!',vine:'Cine vine?'};
+const TITJ=['Doctorul de jucării','Grădina mea','Joc Solo','Fulger','Drumul stelelor','Memorie','Ghicește sunetul','Ce simte?','Primele litere','Provocarea zilei','Detectivul','În jurul lumii','Magazinul','Trenul silabelor','Găsește diferențele'];
+const FINJ=['Le-ai știut pe toate!','Ai jucat foarte bine!','Ai găsit toate perechile!','Toate trenurile au plecat!','Ai găsit toate diferențele!','Albumul tău este complet!','Ai câștigat un abțibild nou!','Ursulețul e sănătos!','Ai cules 8 roșii!'];
+const TEMEJ=['Animale','Geografie','Spațiu','Matematică','Corpul uman','Natură'];
+const punctV=t=>/[.!?]$/.test(t)?t:t+'.',buneV=n=>n===1?'Ai un răspuns bun!':`Ai ${n} ${n%100>0&&n%100<20?'răspunsuri':'de răspunsuri'} bune!`;
+if(typeof module!=='undefined')module.exports={texteUI:()=>[...Object.values(ZUI).flat(),...TITJ.map(punctV),...FINJ,...TEMEJ.map(punctV),...Array.from({length:60},(_,i)=>buneV(i+1))]};

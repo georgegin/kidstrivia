@@ -74,6 +74,8 @@ Orice desen, animație sau ecran nou respectă regulile de aici. Dacă o regulă
 
 - Tot ce trebuie ales are poză și este citit cu voce tare. Elementul citit este luminat.
 - Nu se poate alege nimic până nu s-a terminat cititul. Cronometrul pornește după citire.
+- Regula e valabilă în toate modurile: titlul jocului, ferestrele, întrebările și variantele (și la rândul părinților), rezultatul și ecranul de final. Replicile din jurul jocurilor stau în `voce-date.js`.
+- Un text fără înregistrare este citit de vocea telefonului, dacă știe românește. În probe, `window.faraVoce` arată ce nu are înregistrare și trebuie să fie goală.
 - Nu cerem răspunsuri scrise.
 - Obiectele din luptă sunt lucruri pe care le știe un copil de 3 ani.
 - Puterea unui atac nu se arată înainte de alegere.
