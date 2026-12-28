@@ -1,6 +1,6 @@
 // Cele 12 personaje, fiecare ca fetiță, băiat, mamă și tată. desen(ce) întoarce SVG-ul, într-un cadru cam -16 -32 132 146.
 // ce = {per: 0..11, rol: 0 copil | 1 părinte, sex: 0 băiat/tată | 1 fetiță/mamă}
-const {PERSONAJE,desen}=(()=>{
+const {PERSONAJE,desen,accesorii}=(()=>{
 // piese comune; g = fetiță
 const ochi=(g,x1=36,x2=64,y=44,r=1)=>`<g class="ochi"><g fill="#2a160a"><ellipse cx="${x1}" cy="${y}" rx="${6.500*r}" ry="${8*r}"/><ellipse cx="${x2}" cy="${y}" rx="${6.500*r}" ry="${8*r}"/></g><g fill="#fff"><circle cx="${x1+2.300*r}" cy="${y-3.300*r}" r="${2.800*r}"/><circle cx="${x2+2.300*r}" cy="${y-3.300*r}" r="${2.800*r}"/><circle cx="${x1-2*r}" cy="${y+4*r}" r="${1.300*r}"/><circle cx="${x2-2*r}" cy="${y+4*r}" r="${1.300*r}"/></g>${g?`<g stroke="#2a160a" stroke-width="2.400" stroke-linecap="round" fill="none"><path d="M${x1-5*r} ${y-6*r}l-5-3M${x1-6.500*r} ${y-2*r}l-5.500-.5M${x2+5*r} ${y-6*r}l5-3M${x2+6.500*r} ${y-2*r}l5.500-.5"/></g>`:`<g stroke="#2a160a" stroke-width="2.800" stroke-linecap="round" fill="none"><path d="M${x1-5} ${y-13*r}q5-3 9-.5M${x2+5} ${y-13*r}q-5-3-9-.5"/></g>`}</g>`;
 const obr=(x1=25,x2=75,y=56)=>`<g fill="#ff8a8a" opacity=".7"><ellipse cx="${x1}" cy="${y}" rx="7" ry="4.800"/><ellipse cx="${x2}" cy="${y}" rx="7" ry="4.800"/></g>`;
@@ -64,7 +64,7 @@ const curata=(i,g,h)=>{if(i===1&&!g)h=h.replace(/<path d="M34 75H66L50 84Z"[^>]*
 const adult=(i,g)=>{AD=1;const h=curata(i,g,P[i][1](g));AD=0;return inch(h,.92)+A[i][g?0:1]()};
 
 const LACRIMA='<path class="trist" d="M80 58Q90 71 80 74Q70 71 80 58Z" fill="#6fc3ff" stroke="#fff" stroke-width="1.500"/>',gataF={};
-return {PERSONAJE:P.map(x=>x[0]),desen:c=>{const k=[c.per,c.rol,c.sex].join();return gataF[k]??=`<g class="urs">${c.rol?adult(c.per,c.sex):P[c.per][1](c.sex)}${LACRIMA}</g>`}};
+return {PERSONAJE:P.map(x=>x[0]),accesorii:(per,sex)=>A[per][sex?0:1](),desen:c=>{const k=[c.per,c.rol,c.sex].join();return gataF[k]??=`<g class="urs">${c.rol?adult(c.per,c.sex):P[c.per][1](c.sex)}${LACRIMA}</g>`}};
 })();
 // Personajele care joacă acum: ACUM[0] la copii, ACUM[1] la părinți. Scenele și meniul le desenează pe acestea.
 const ACUM=[{per:0,rol:0,sex:1},{per:0,rol:1,sex:0}],ursulet=p=>desen(ACUM[p]);
