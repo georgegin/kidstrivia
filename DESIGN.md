@@ -90,6 +90,7 @@ Orice desen, animație sau ecran nou respectă regulile de aici. Dacă o regulă
 | `magazin-date.js` | marfa, rețetele, prețurile și textele citite în magazin |
 | `scena.js` | scena comună a jocurilor lucrate cu degetul: unelte trase din tavă, lucruri de apucat, cameră, sunete |
 | `bucatarie.js` | „Bucătăria mea”: orașul, ziua din pizzerie (8–22), seara cu numărat și cumpărături |
+| `burgeri.js` | bucătăria de burgeri: grătar, turn, friteuză; ziua de lucru rămâne în `bucatarie.js` |
 | `bucatarie-date.js` | rețetele, economia și replicile; prețurile sunt ca în realitate |
 | `bucatarie-desen.js` | ingredientele, pizza și bancnotele de joacă |
 | `plata.js` | plata comună: sertar cu bancnote, rest, POS |
