@@ -1,7 +1,7 @@
 {
 "fisiere": {
 "canal.js": "bb072687e2914f3ac2f8",
-"config.js": "36bdcde6eccd112f54e5",
+"config.js": "d46b75c4dfdc2854c237",
 "doctor-date.js": "a81be63b53bbf82a0b4a",
 "doctor.js": "ccbdb1c863953229660e",
 "dragon.js": "ad30edab876612c40c7f",
@@ -11,7 +11,7 @@
 "icoane/192.png": "1292f90409beb13efb30",
 "icoane/512.png": "fddc90bbe993e59d63ea",
 "icoane/512m.png": "208174f383a2a7f1b15e",
-"index.html": "ac7556ee0065ec7a8174",
+"index.html": "ed12475685fddbc7b47b",
 "intrebari.js": "79112518bb4d5c5d7a50",
 "joc.js": "fc288b61e1045c59afda",
 "jocuri-date.js": "12145b1341339d202d4a",
@@ -28,7 +28,7 @@
 "magazin-date.js": "81a84f2d2a48209dd6f6",
 "magazin.js": "1c03f1dc4379804ca388",
 "manifest.webmanifest": "b0ad4aac58b96a34ee6d",
-"meniu.js": "6df7ba9f152ea0a13b9e",
+"meniu.js": "f273f6576c868250542a",
 "muzica.mp3": "da9e2c7c2fa4998f177f",
 "obiecte.js": "da8905794b93b4ba6fa8",
 "obiecte2.js": "85f34409ce44f179c235",
@@ -226,5 +226,5 @@
 "voce-x-1.mp3": "ee68eaedde45432b73dd",
 "voce.js": "1ec2b4c2775f038b88b6"
 },
-"v": "5749df142871"
+"v": "182fe38c6ce0"
 }
