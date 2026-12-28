@@ -20,3 +20,7 @@ Joc de trivia în română pentru copii de la 3 ani și pentru părinți. Se joa
 | `stiai_ca` | curiozitatea arătată la „Știai că?” |
 
 Întrebarea apare în joc la următoarea deschidere. Până i se înregistrează vocea, este doar scrisă. Ca să ascunzi una, pune `activ` pe `false`.
+
+## Design
+
+Regulile de stil și de animație sunt în [DESIGN.md](DESIGN.md). Orice desen nou le respectă.
