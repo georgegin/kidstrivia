@@ -1,7 +1,7 @@
 {
 "fisiere": {
 "canal.js": "bb072687e2914f3ac2f8",
-"config.js": "c83f10a6588455021154",
+"config.js": "36bdcde6eccd112f54e5",
 "doctor-date.js": "a81be63b53bbf82a0b4a",
 "doctor.js": "ccbdb1c863953229660e",
 "dragon.js": "ad30edab876612c40c7f",
@@ -13,7 +13,7 @@
 "icoane/512m.png": "208174f383a2a7f1b15e",
 "index.html": "ac7556ee0065ec7a8174",
 "intrebari.js": "79112518bb4d5c5d7a50",
-"joc.js": "70361c10874818cba48e",
+"joc.js": "fc288b61e1045c59afda",
 "jocuri-date.js": "12145b1341339d202d4a",
 "jocuri.js": "73ceb8e1833a568632de",
 "jocuri2.js": "e5b613ad6a62124e7e18",
@@ -226,5 +226,5 @@
 "voce-x-1.mp3": "ee68eaedde45432b73dd",
 "voce.js": "1ec2b4c2775f038b88b6"
 },
-"v": "d14e510dcfec"
+"v": "5749df142871"
 }
