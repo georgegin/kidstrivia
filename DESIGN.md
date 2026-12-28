@@ -86,6 +86,10 @@ Orice desen, animație sau ecran nou respectă regulile de aici. Dacă o regulă
 | `teatru.js` | scena luptei: recuzită, mișcări, cameră, trecerea dintre scena mică și arenă |
 | `magazin.js` | „Magazinul”: scena zilei de magazin, intrările clienților, cererile, surprizele, îmbunătățirile |
 | `magazin-date.js` | marfa, rețetele, prețurile și textele citite în magazin |
+| `scena.js` | scena comună a jocurilor lucrate cu degetul: unelte trase din tavă, lucruri de apucat, cameră, sunete |
+| `doctor.js` | „Doctorul de jucării”: cabinetul, ursulețul și toată vizita lui |
+| `gradina.js` | „Grădina mea”: grădina, roșia, ariciul și toți pașii până la cules |
+| `doctor-date.js` | replicile rostite în cele două jocuri |
 | `scene-lupta.js` | cele 144 de scene, câte una pentru fiecare pereche mișcare–obiect |
 | `dragon.js` | regulile luptei, povestea fiecărei runde, poantele de final |
 | `lupta-date.js` | ce face dragonul și ce obiecte îl opresc |

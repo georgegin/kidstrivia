@@ -374,6 +374,9 @@ function pleaca(){if(R.can){try{R.can.trimite(R.gazda?{t:'inchis',gazda:1,de:EU}
 
 const DR=bataie({$,pref,actx,spune,taci,sunet,nota,stropi,INIMA,calm,CUL,anim,iesire});
 const MICI=jocuri({calm,$,mix,rand,esc,parti,gol,spune,taci,sunet,nota,stropi,anim,arata,acasa,activ,tine,pref,unde,fata,tot,stea,VERDE,LAUDE,BLAND,BEC,STIAI,coada,G,pachet,adu,iaF,actx,semn});
+if(location.hash==='#proba')window.MICI=MICI;
+// Mostrele jocurilor noi se deschid direct din adresă: #doctor sau #gradina.
+{const h=()=>{const m=location.hash.slice(1);if(m==='doctor'||m==='gradina')popCine(m)};addEventListener('hashchange',h);setTimeout(h,600)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S){taci();opr();salv()}ctx?.suspend()}else{ctx?.resume();if(S&&!S.a&&!S.dus&&!$('joc').hidden&&S.mod!=='retea')intreaba()}});
 const bun=o=>o&&SCENE[o.sc]&&o.pid&&Array.isArray(o.ord)&&o.stiute&&(!o.imp||o.L)&&o.mod!=='retea'&&o.q?.[o.turn]?.length&&o.q.every(l=>l.every(G));
 // Pe site și în aplicație, întrebările vin din baza de date și rămân în telefon pentru când nu e internet.
