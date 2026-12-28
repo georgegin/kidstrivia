@@ -1,7 +1,7 @@
 // Scena comună a jocurilor în care copilul lucrează direct cu degetul: „Doctorul de jucării” și „Grădina mea”.
 // Un singur canvas pe tot ecranul, desenat cu motorul de hârtie (hartie.js). Jos stă tava (#sct), de unde copilul ia uneltele.
 // Lumea are 390 de unități pe lățime și 470 pe înălțime, socotite de la marginea de sus a tăvii; restul se umple cu decor.
-const SCENA=(K,{fel,fund,viu:decor,inapoi,camera0=[195,250,1]})=>{
+const SCENA=(K,{fel,fund,viu:decor,inapoi,camera0=[195,250,1],inalt=470,tavaH=0})=>{
 const {$,rand,spune,taci,sunet,nota,stropi,anim,activ,pref,actx,M,cap,ecran,zice,viuF}=K,H=HARTIE,{cl,li,sn}=H,R=(a,b)=>a+Math.random()*(b-a),RAD=Math.PI/180;
 const LUM=['#ef5350','#ffc53d','#4fa565','#3f9bdc','#ff6fa5','#7a5cf0'];
 // ---- sunete ----
@@ -44,7 +44,7 @@ const erou=(g,a,t,dt)=>{const n=ziu();a.vy=li(a.vy,(a.y-a.py)/Math.max(.008,dt),
 const umbra=(g,x,y,r,h=0)=>{const k=cl(h/140);g.save();g.globalAlpha=.16*(1-k*.5);g.fillStyle='#1d3a4a';g.beginPath();g.ellipse(x,y+2,Math.max(1,r*(1-k*.5)),Math.max(1,r*.2*(1-k*.5)),0,0,7);g.fill();g.restore()};
 // ---- cadrul ----
 let T0=0,ult=0,PXm=2,lung=0,QV=1,par0=0,fk='',fundC=null,CC={V:1,OX:0,OY:0};
-const lumea=()=>{const r=loc.getBoundingClientRect(),b=tava.getBoundingClientRect(),jos=b.height?Math.min(r.bottom,b.top):r.bottom,v=Math.min(r.width/390,(jos-r.top)/470);return{r,v,jos,ox:r.left+r.width/2-195*v,oy:jos-470*v}},E2=(x,y)=>[CC.OX+x*CC.V,CC.OY+y*CC.V],W2=(x,y)=>[(x-CC.OX)/CC.V,(y-CC.OY)/CC.V];
+const lumea=()=>{const r=loc.getBoundingClientRect(),b=tava.getBoundingClientRect(),jos=tavaH&&b.height?b.bottom-tavaH:b.height?Math.min(r.bottom,b.top):r.bottom,v=Math.min(r.width/390,(jos-r.top)/inalt);return{r,v,jos,ox:r.left+r.width/2-195*v,oy:jos-470*v}},E2=(x,y)=>[CC.OX+x*CC.V,CC.OY+y*CC.V],W2=(x,y)=>[(x-CC.OX)/CC.V,(y-CC.OY)/CC.V];
 const cadru=now=>{if(!viu()){cv.remove();return}requestAnimationFrame(cadru);if(document.hidden){ult=0;return}const dt=Math.min(.05,ult?(now-ult)/1000:.016);ult=now;T0+=dt;const t=T0,n=ziu();H.pasi();for(const f of S.tick)f(dt,t);
   const {r,v,ox,oy}=lumea(),W=innerWidth,Hh=innerHeight,q=Math.min(Math.min(devicePixelRatio||1,PXm),Math.sqrt(2.6e6/(W*Hh))),cw=Math.round(W*q),ch=Math.round(Hh*q);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
   const c=S.cam,F=n<c.pana?c.ce:S.baza,k=1-Math.exp(-dt*4.500);c.z=li(c.z,F[2]+.006+.006*sn(t*.6),k);c.x=li(c.x,F[0],k);c.y=li(c.y,F[1],k);

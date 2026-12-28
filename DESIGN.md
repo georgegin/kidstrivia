@@ -89,6 +89,10 @@ Orice desen, animație sau ecran nou respectă regulile de aici. Dacă o regulă
 | `magazin.js` | „Magazinul”: scena zilei de magazin, intrările clienților, cererile, surprizele, îmbunătățirile |
 | `magazin-date.js` | marfa, rețetele, prețurile și textele citite în magazin |
 | `scena.js` | scena comună a jocurilor lucrate cu degetul: unelte trase din tavă, lucruri de apucat, cameră, sunete |
+| `bucatarie.js` | „Bucătăria mea”: orașul, ziua din pizzerie (8–22), seara cu numărat și cumpărături |
+| `bucatarie-date.js` | rețetele, economia și replicile; prețurile sunt ca în realitate |
+| `bucatarie-desen.js` | ingredientele, pizza și bancnotele de joacă |
+| `plata.js` | plata comună: sertar cu bancnote, rest, POS |
 | `doctor.js` | „Doctorul de jucării”: cabinetul, ursulețul și toată vizita lui |
 | `gradina.js` | „Grădina mea”: grădina, roșia, ariciul și toți pașii până la cules |
 | `doctor-date.js` | replicile rostite în cele două jocuri |
@@ -97,6 +101,12 @@ Orice desen, animație sau ecran nou respectă regulile de aici. Dacă o regulă
 | `lupta-date.js` | ce face dragonul și ce obiecte îl opresc |
 | `obiecte*.js`, `poze.js` | desenele și înlocuirea emoji-urilor |
 | `personaje.js` | cele opt personaje |
+
+### Banii
+
+- Peste tot plata se face cu `plata.js`. Nu există monede: doar bancnote de 1, 5, 10, 20, 50, 100, 200 și 500 de lei.
+- Culoarea fiecărei bancnote este cea reală. Desenul este al nostru, fără portrete.
+- Până la 4 ani clientul plătește exact; la 5–6 ani restul se numără mai departe; de la 7 ani copilul îl socotește singur.
 
 ## 9. Verificarea înainte de publicare
 

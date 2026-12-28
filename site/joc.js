@@ -219,7 +219,7 @@ $('val').onclick=e=>{if(e.target===$('val'))inchide()};addEventListener('keydown
 const chip=j=>({per:PERSONAJE[j.per]?j.per:0,rol:j.rol?1:0,sex:j.sex?1:0});
 const lista0=(rol,ales)=>`<div class="lp" ${rol===null?'':`data-r="${rol}"`}>${pref.prof.filter(p=>rol===null||p.rol===rol).map(p=>`<button data-id="${p.id}" aria-pressed="${p.id===ales}">${fata(p)}<b>${esc(p.nume)}</b><small>${p.v} ani</small></button>`).join('')}<button class="plus" data-nou="${rol??''}"><i>+</i><b>${rol===null?'Jucător nou':rol?'Părinte nou':'Copil nou'}</b></button></div>`;
 const legLista=(f,inapoi)=>$('pop').querySelectorAll('.lp button').forEach(b=>b.onclick=()=>{if(b.dataset.nou!==undefined)return editor(null,b.dataset.nou===''?null:+b.dataset.nou,inapoi);f(prof(b.dataset.id),b)});
-const TITM={doctor:'Doctorul de jucării',gradina:'Grădina mea',solo:'Joc Solo',fulger:'Fulger',invat:'Drumul stelelor',memorie:'Memorie',sunete:'Ghicește sunetul',simte:'Ce simte?',litere:'Primele litere',provocare:'Provocarea zilei',detectiv:'Detectivul',lume:'În jurul lumii',magazin:'Magazinul',silabe:'Trenul silabelor',diferente:'Găsește diferențele'};
+const TITM={bucatarie:'Bucătăria mea',doctor:'Doctorul de jucării',gradina:'Grădina mea',solo:'Joc Solo',fulger:'Fulger',invat:'Drumul stelelor',memorie:'Memorie',sunete:'Ghicește sunetul',simte:'Ce simte?',litere:'Primele litere',provocare:'Provocarea zilei',detectiv:'Detectivul',lume:'În jurul lumii',magazin:'Magazinul',silabe:'Trenul silabelor',diferente:'Găsește diferențele'};
 function popCine(mod){if(!pref.prof.length)return editor(null,null,()=>popCine(mod));const go=p=>{pref.act=p.id;tine();mod==='invat'?categorii():MICI.NUME[mod]?(puneMeniu(),MICI.porneste(mod)):porneste(mod,p.rol,[p.rol?OASP[0]:p,p.rol?p:OASP[1]])};
   pop(`${TITM[mod]}: cine joacă?`,`${lista0(null,pref.act)}${mod==='fulger'?'<p class="ajut">Ceasul stă pe loc cât timp se citesc întrebarea și variantele.</p>':''}`);legLista(go,()=>popCine(mod));zui(punctV(TITM[mod]),ZUI.cine)}
 // Citește replicile din voce-date.js: titluri, ferestre, finaluri.
@@ -387,7 +387,7 @@ const DR=bataie({$,pref,actx,spune,taci,sunet,nota,stropi,INIMA,calm,CUL,anim,ie
 const MICI=jocuri({calm,$,mix,rand,esc,parti,gol,spune,taci,sunet,nota,stropi,anim,arata,acasa,activ,tine,pref,unde,fata,tot,stea,VERDE,LAUDE,BLAND,BEC,STIAI,coada,G,pachet,adu,iaF,actx,semn});
 if(location.hash==='#proba')window.MICI=MICI;
 // Mostrele jocurilor noi se deschid direct din adresă: #doctor sau #gradina.
-{const h=()=>{const m=location.hash.slice(1);if(m==='doctor'||m==='gradina')popCine(m)};addEventListener('hashchange',h);setTimeout(h,600)}
+{const h=()=>{const m=location.hash.slice(1);if(['bucatarie','doctor','gradina'].includes(m))popCine(m)};addEventListener('hashchange',h);setTimeout(h,600)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S){taci();opr();salv()}ctx?.suspend()}else{ctx?.resume();if(S&&!S.a&&!S.dus&&!$('joc').hidden&&S.mod!=='retea')intreaba()}});
 const bun=o=>o&&SCENE[o.sc]&&o.pid&&Array.isArray(o.ord)&&o.stiute&&(!o.imp||o.L)&&o.mod!=='retea'&&o.q?.[o.turn]?.length&&o.q.every(l=>l.every(G));
 // Pe site și în aplicație, întrebările vin din baza de date și rămân în telefon pentru când nu e internet.
