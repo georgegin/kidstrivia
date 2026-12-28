@@ -18,30 +18,9 @@ const gata3=(k,gres,n,t,iar)=>{const s=stl(gres,n),D=date();D.st[k]=Math.max(D.s
 const sta=ms=>new Promise(r=>setTimeout(r,ms));
 const zboara=(e,h,la,gata)=>{const a=e.getBoundingClientRect(),b=la.getBoundingClientRect(),g=document.createElement('div');g.className='zbor';g.innerHTML=h;document.body.append(g);const X=r=>r.left+r.width/2,Y=r=>r.top+r.height/2;g.animate([{transform:`translate(${X(a)}px,${Y(a)}px) scale(1)`},{transform:`translate(${(X(a)+X(b))/2}px,${Math.min(Y(a),Y(b))-60}px) scale(1.2)`,offset:.5},{transform:`translate(${X(b)}px,${Y(b)}px) scale(.8)`}],{duration:calm.matches?80:380,easing:'ease-in-out'}).onfinish=()=>{g.remove();gata?.()}};
 
-// ---- Magazinul: pune în coș ce cere clientul, apoi ia banii ----
-const banc=v=>`<span class="ban b${v}"><b>${v}</b>${v===1?'leu':'lei'}</span>`;
-const TEJGHEA=`<svg class="mfund" viewBox="0 0 390 232" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="-600" y="-400" width="1600" height="640" fill="#ffe3b3"/><g fill="#f6c983"><rect x="-600" y="70" width="1600" height="8"/><rect x="-600" y="128" width="1600" height="8"/></g>${[[24,68],[64,68],[318,68],[356,68],[338,126]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><rect x="-13" y="-30" width="26" height="30" rx="6" fill="${['#7fc9a4','#f19a8e','#8fb8ee','#f3c14f','#b9a2ee'][i]}"/><rect x="-11" y="-36" width="22" height="8" rx="3" fill="#fff"/><rect x="-9" y="-20" width="18" height="11" rx="3" fill="#fff" opacity=".85"/></g>`).join('')}<g>${Array.from({length:32},(_,i)=>`<path d="M${-440+i*40} -8H${-400+i*40}V24A20 20 0 0 1 ${-440+i*40} 24Z" fill="${i%2?'#fff':'#e2513c'}"/>`).join('')}</g><rect x="-600" y="184" width="1600" height="60" fill="#a8622f"/><rect x="-600" y="176" width="1600" height="16" rx="4" fill="#cf8445"/></svg>`;
-function magazin(){const v=activ().v,mx=v<=4?3:v<=6?4:6,cuBani=v>=5,N=4,cl=mix([...Array(PERSONAJE.length).keys()]).slice(0,N);let i=0,gres=0;
-  const client=()=>{const A=mix([...MARFA.keys()]).slice(0,6),fel=v<=3?1:v<=7?2:3,cere=A.slice(0,fel).map(p=>[p,1+Math.floor(Math.random()*(fel===3?3:mx))]),pret=A.map(()=>v>=7?1+Math.floor(Math.random()*3):1),raft=mix(A.map((p,x)=>[p,pret[x]])),pr=Object.fromEntries(raft),cos=[],per={per:cl[i],rol:Math.random()<.4?1:0,sex:Math.random()<.5?1:0};let bl=true;
-    ecran('magazin',`${cap('magazin',pct(N,i))}<main class="jm"><div class="mscena">${TEJGHEA}<div class="mclient">${tot(per)}</div><div class="mbula"><ul>${cere.map(([p,n],x)=>`<li data-c="${x}"><b>${n}</b><i>${MARFA[p][0]}</i></li>`).join('')}</ul><button id="mzi" aria-label="Ascultă din nou">${difuz}</button></div><div class="mcos" aria-label="Coșul"><div id="mcos"></div></div></div><div class="jcard" id="mjos"></div></main>`,acasa);
-    const jos=$('mjos'),eu=viuF();
-    const cos1=()=>{$('mcos').innerHTML=cos.map((p,x)=>`<button data-x="${x}" aria-label="Scoate ${MARFA[p][1]}">${MARFA[p][0]}</button>`).join('')};
-    const cerere=()=>{bl=true;jos.classList.add('ascult');zice([['Bună ziua!'],['Vreau'],...cere.flatMap(([p,n],x)=>[...(x?[['și']]:[]),[catM(p,n),`[data-c="${x}"]`]])],()=>{bl=false;jos.classList.remove('ascult')})};
-    jos.innerHTML=`<div class="mraft">${raft.map(([p,l])=>`<button data-p="${p}" aria-label="${MARFA[p][1]}"><i>${MARFA[p][0]}</i>${cuBani?`<span>${l} ${l===1?'leu':'lei'}</span>`:''}</button>`).join('')}</div><button class="mare" id="mgat" style="${VERDE}">Gata</button>`;cerere();
-    $('mzi').onclick=()=>{if(!bl)cerere()};
-    jos.querySelector('.mraft').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(bl)return anim($('mzi'),'bate .35s 2');if(cos.length>=12)return anim($('mcos').parentElement,'nu .4s');const p=+b.dataset.p;sunet.tap();zboara(b,MARFA[p][0],$('mcos'),()=>{if(eu!==viuF())return;cos.push(p);cos1();nota(520+cos.length*30,0,.1)})};
-    $('mcos').onclick=e=>{const b=e.target.closest('button');if(!b||bl)return;cos.splice(+b.dataset.x,1);cos1();nota(360,0,.1)};
-    $('mgat').onclick=()=>{if(bl)return anim($('mzi'),'bate .35s 2');const are=p=>cos.filter(x=>x===p).length,rau=cere.findIndex(([p,n])=>are(p)!==n),plus=cos.some(p=>!cere.some(c=>c[0]===p));
-      if(rau>=0||plus){gres++;sunet.nu();anim(M.querySelector('.mclient svg'),'nu .5s');if(rau>=0)anim(M.querySelector(`[data-c="${rau}"]`),'bate .4s 3');zice([['Mai numără o dată!']]);return}
-      bl=true;sunet.da();const r=$('mcos').getBoundingClientRect();stropi(r.left+r.width/2,r.top,20,120);if(!cuBani)return pleaca();plata()};
-    const plata=()=>{const total=cos.reduce((a,p)=>a+pr[p],0),pus=[];M.querySelector('.mbula').innerHTML=`<div class="mtot"><span>De plătit</span><b>${total} ${total===1?'leu':'lei'}</b></div>`;
-      jos.classList.add('plata');jos.innerHTML=`<div class="mtava" id="mtava" aria-live="polite"></div><p class="msum" id="msum"></p><div class="mbani">${[1,5,10].map(x=>`<button data-b="${x}" aria-label="${x} lei">${banc(x)}</button>`).join('')}</div>`;
-      const vezi=()=>{const s=pus.reduce((a,b)=>a+b,0);$('mtava').innerHTML=pus.map((x,y)=>`<button data-y="${y}" aria-label="Ia înapoi ${x} lei">${banc(x)}</button>`).join('')||'<span>Pune banii aici</span>';$('msum').textContent=`Ai pus ${s} din ${total}`;return s};vezi();
-      jos.classList.add('ascult');zice([['Pune banii în casă!'],[`${total} ${total===1?'leu':'lei'}`]],()=>{bl=false;jos.classList.remove('ascult')});
-      jos.querySelector('.mbani').onclick=e=>{const b=e.target.closest('button');if(!b||bl)return;const x=+b.dataset.b,s=pus.reduce((a,c)=>a+c,0);if(s+x>total){gres++;sunet.nu();anim(b,'nu .4s');zice([['E prea mult!']]);return}pus.push(x);nota(700+s*20,0,.12);const t=vezi();if(unde(`${t} ${t===1?'leu':'lei'}`,'g')&&pref.voce&&t<total)spune([[`${t} ${t===1?'leu':'lei'}`]],'g');if(t===total){bl=true;pleaca()}};
-      $('mtava').onclick=e=>{const b=e.target.closest('button');if(!b||bl)return;pus.splice(+b.dataset.y,1);vezi()}};
-    const pleaca=async()=>{sunet.da();const c=M.querySelector('.mclient');anim(c.firstElementChild,'hai .5s 3');stropi(innerWidth/2,innerHeight*.3,26,170);zice([[rand(LAUDE)],['Mulțumesc! La revedere!']]);await sta(2300);if(eu!==viuF())return;c.classList.add('duce');await sta(650);if(eu!==viuF())return;++i<N?client():gata3('magazin',gres,N,'Ai servit toți clienții!',magazin)}};
-  client()}
+// ---- Magazinul nostru este în magazin.js ----
+const MAGZ=magazinN(K);
+const magazin=()=>MAGZ();
 
 // ---- Trenul silabelor ----
 const CULV=['#d9437f','#e5641a','#26a052','#7a5cf0'],ROTI='<u></u><u></u>';

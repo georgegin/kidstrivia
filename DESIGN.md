@@ -84,6 +84,8 @@ Orice desen, animație sau ecran nou respectă regulile de aici. Dacă o regulă
 |---|---|
 | `hartie.js` | motorul: abțibilduri, fețe, personaje, dragon, lume, cele 24 de decoruri |
 | `teatru.js` | scena luptei: recuzită, mișcări, cameră, trecerea dintre scena mică și arenă |
+| `magazin.js` | „Magazinul”: scena zilei de magazin, intrările clienților, cererile, surprizele, îmbunătățirile |
+| `magazin-date.js` | marfa, rețetele, prețurile și textele citite în magazin |
 | `scene-lupta.js` | cele 144 de scene, câte una pentru fiecare pereche mișcare–obiect |
 | `dragon.js` | regulile luptei, povestea fiecărei runde, poantele de final |
 | `lupta-date.js` | ce face dragonul și ce obiecte îl opresc |
