@@ -144,6 +144,6 @@ const lume=(t,dec,k)=>{const D=DEC[dec],p={};for(const q in ZI)p[q]=D?amesc(ZI[q
   deal(357,6,170,1.1,p.sol);G.restore();if(dec!=='foame'||k<.5){const c=new Path2D(),x0=V.a-40;for(let x=x0,j=0;x<=V.b+40;x+=24,j++)j?c.lineTo(x,391-5*sn(x/120+.6)):c.moveTo(x,391-5*sn(x/120+.6));G.lineCap='butt';G.strokeStyle='rgba(29,58,74,.08)';G.lineWidth=40;G.stroke(c);G.strokeStyle=p.pot;G.lineWidth=30;G.stroke(c)}
   deal(424,5,140,.4,p.fata);rep(112,(x,i)=>marg(x+rn(i)*50,446+rn(i+8)*26,.95+rn(i+1)*.3,i%3?'#ffffff':'#ffd1e1'));if(D?.f&&!/^(gheata|microbi|miere)$/.test(dec))D.f(t,k)};
 const lumeSus=(t,dec,k)=>{if(/^(gheata|microbi|miere)$/.test(dec))DEC[dec].f(t,k)};
-return{TAU,sn,cl,li,rn,tw,EA,TWl:()=>TW,moale,disc,st5,des,lipeste,abt,papusi,papusa,dragon,lume,lumeSus,DEC,FETE,V,calm,FONT,op,citeste,f,l,e,g,marg,
+return{TAU,sn,cl,li,rn,tw,EA,TWl:()=>TW,moale,disc,st5,des,lipeste,abt,papusi,papusa,dragon,lume,lumeSus,DEC,FETE,V,calm,FONT,op,citeste,f,l,e,g,marg,ochi,gura,INIM,
   pasi(){const n=performance.now();acum=n;const G0=[];TW=TW.filter(w=>{if(n<w.t0)return true;const q=Math.min(1,(n-w.t0)/w.ms),k=w.e(q);for(const p in w.v)w.o[p]=w.de[p]+(w.v[p]-w.de[p])*k-(p==='y'&&w.sus?w.sus*4*q*(1-q):0);if(q<1)return true;for(const p in w.v)w.o[p]=w.v[p];G0.push(w.gata);return false});G0.forEach(x=>x())},
   cadru(ctx,px,zoom,fn){G=ctx;M=0;Px=px;Sc=1;Zc=zoom;nf=0;fn()},zoom(z){Zc=z},get G(){return G},get M(){return M},goleste(){TIP.clear()}}})();
